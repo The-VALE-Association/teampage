@@ -200,22 +200,23 @@ const openRow = p => `
           </div>
         </li>`;
 
-// Past projects fade with age. One still running (team complete, event ahead) stays at full strength.
-const pastRow = (p, i, all) => {
+// Past projects are tiles that fade with age. One still running (team complete, event ahead) stays at full strength.
+const kindLabel = { Organisation: 'Team' };
+const pastCard = (p, i, all) => {
   const running = p.status === 'running';
   const older = all.slice(0, i).filter(x => x.status !== 'running').length;
+  const roles = rolesIn(p);
+  const inner = `
+            <p class="pcard__top"><span class="pcard__year">${p.year}</span><span class="pcard__kind">${esc(kindLabel[p.kind] || p.kind)}</span></p>
+            <h3>${esc(p.name)}</h3>
+            ${running && p.statusLabel ? `<p class="pcard__live">${esc(p.statusLabel)}</p>` : ''}
+            <p class="pcard__blurb">${esc(p.blurb || p.summary || '')}</p>
+            ${roles.length ? `<ul class="chips" role="list" aria-label="Team roles we recruited">${roles.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}`;
   return `
-        <li class="prow prow--past${running ? ' prow--running' : ''}" style="--fade:${running ? 1 : Math.max(0.42, 0.92 - older * 0.045).toFixed(2)}">
-          <span class="prow__year"${i > 0 && all[i - 1].year === p.year ? ' aria-hidden="true" data-repeat' : ''}>${p.year}</span>
-          <div class="prow__body">
-            <div class="prow__what">
-              <h3>${p.url ? `<a href="${p.url}">${esc(p.name)}</a>` : esc(p.name)}</h3>
-              <p>${running && p.statusLabel ? `<span class="prow__live">${esc(p.statusLabel)}</span> ` : ''}${esc(p.blurb || p.summary || '')}</p>
-            </div>
-            <ul class="chips" role="list" aria-label="Team roles we recruited">
-              ${rolesIn(p).map(r => `<li>${esc(r)}</li>`).join('')}
-            </ul>
-          </div>
+        <li class="pcard${running ? ' pcard--running' : ''}" style="--fade:${running ? 1 : Math.max(0.45, 0.92 - older * 0.04).toFixed(2)}">
+          ${p.url ? `<a class="pcard__in" href="${p.url}">${inner}
+          </a>` : `<div class="pcard__in">${inner}
+          </div>`}
         </li>`;
 };
 
@@ -247,12 +248,11 @@ const home = () => page({
         </li>`}
       </ol>
       <p class="board__label board__label--past" id="past"><span>Where we’ve been</span></p>
-      <ol class="board__list board__list--past" role="list">
-        ${pastProjects.map(pastRow).join('')}
+      <ol class="pgrid" role="list">
+        ${pastProjects.map(pastCard).join('')}
       </ol>
     </section>
-
-    <p class="aside-cta">Don’t see your role? <a href="${mail('I’d like to join The VALE team')}">Write to us</a> and tell us what you’d love to do.</p>`,
+`,
 });
 
 // ---------- project ----------
