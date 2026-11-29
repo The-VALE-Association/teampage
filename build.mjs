@@ -30,7 +30,6 @@ const item = s => {
 const mail = (subject) => `mailto:${site.contact}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
 const projectPath = p => `/${p.id}/`;
 const rolePath = r => `/${r.project}/${r.id}/`;
-const countWord = n => ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] ?? String(n);
 
 // The record of past calls. A closed project's roles join it automatically.
 // The site only shows each call's role name; the full texts stay in content/archive.json as our backlog.
@@ -130,7 +129,6 @@ const roleCard = (r, { compact = false } = {}) => {
   return `
         <article class="role reveal">
           ${icons[r.icon] || rings()}
-          <p class="role__count">${r.positions === 1 ? 'One position' : `${countWord(r.positions)[0].toUpperCase()}${countWord(r.positions).slice(1)} positions`}</p>
           <h3><a href="${rolePath(r)}">${esc(r.title)}</a></h3>
           <p class="role__teaser">${esc(r.teaser)}</p>
           ${compact ? '' : `<p class="role__meta"><span>${esc(p.name)}</span><span class="pill" data-deadline="${p.deadline}">Apply by ${esc(p.deadlineLabel)}</span></p>`}
@@ -192,7 +190,6 @@ const openRow = p => `
               ${rolesOf(p.id).map(r => `<li><a class="rrow" href="${rolePath(r)}">
                 ${icons[r.icon] || rings()}
                 <span class="rrow__title">${esc(r.title)}</span>
-                <span class="rrow__count">${r.positions === 1 ? 'One position' : `${countWord(r.positions)[0].toUpperCase()}${countWord(r.positions).slice(1)} positions`}</span>
                 <span class="rrow__go">Read the call ${arrow}</span>
               </a></li>`).join('\n              ')}
             </ul>
@@ -290,7 +287,7 @@ const projectPage = p => page({
     <section class="open open--project" id="roles">
       <div class="section-head reveal">
         <p class="eyebrow">The team</p>
-        <h2>${(w => w[0].toUpperCase() + w.slice(1))(countWord(rolesOf(p.id).reduce((n, r) => n + r.positions, 0)))} seats at the table</h2>
+        <h2>Join the team</h2>
         <p class="section-head__lede">${esc(p.team)}</p>
       </div>
       <div class="roles roles--wide">
@@ -331,7 +328,7 @@ const rolePage = r => {
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Team</a><span>/</span><a href="${projectPath(p)}">${esc(p.name)}</a><span>/</span><span aria-current="page">${esc(r.title)}</span></nav>
     <section class="hero hero--role">
       <div class="hero__copy">
-        <p class="eyebrow reveal">Call for ${r.positions > 1 ? `${countWord(r.positions)} ` : 'a '}${esc(r.title.toLowerCase())}${r.positions > 1 ? 's' : ''} · ${esc(p.name)}</p>
+        <p class="eyebrow reveal">Open call · ${esc(p.name)}</p>
         <h1 class="reveal">${esc(r.title)}</h1>
         <p class="lede reveal">${esc(r.teaser)}</p>
         <div class="hero__actions reveal">
