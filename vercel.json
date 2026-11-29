@@ -32,7 +32,17 @@
       "permanent": false
     },
     {
-      "source": "/archive/:path*",
+      "source": "/archive/",
+      "destination": "/#past",
+      "permanent": false
+    },
+    {
+      "source": "/archive/:slug",
+      "destination": "/#past",
+      "permanent": false
+    },
+    {
+      "source": "/archive/:slug/",
       "destination": "/#past",
       "permanent": false
     }
