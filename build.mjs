@@ -30,10 +30,10 @@ const item = s => {
 const mail = (subject) => `mailto:${site.contact}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
 const projectPath = p => `/${p.id}/`;
 const rolePath = r => `/${r.project}/${r.id}/`;
-const archivePath = a => `/archive/${a.slug}/`;
 const countWord = n => ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] ?? String(n);
 
-// A closed project's roles move into the archive automatically
+// The record of past calls. A closed project's roles join it automatically.
+// The site only shows each call's role name; the full texts stay in content/archive.json as our backlog.
 const archived = [
   ...archive,
   ...projects.filter(p => p.status === 'closed').flatMap(p => rolesOf(p.id).map(r => ({
@@ -72,7 +72,7 @@ const nav = () => `
     </a>
     <nav class="nav__links" aria-label="Main">
       <a href="/#open">Open roles</a>
-      <a href="/archive/">Archive</a>
+      <a href="/#past">Past projects</a>
       <a href="https://www.thevale.eu">thevale.eu</a>
     </nav>
     <a class="btn btn--small" href="/#open">Join us</a>
@@ -154,17 +154,6 @@ const offerGrid = () => `
       </ul>
     </section>`;
 
-const steps = () => `
-    <section class="why" id="how">
-      <div class="section-head reveal">
-        <p class="eyebrow">How it works</p>
-        <h2>From reading a call to <span class="mark">joining a team</span></h2>
-      </div>
-      <ol class="why__list why__list--4" role="list">
-        ${site.steps.map((s, i) => `<li class="reveal"><span class="why__num">0${i + 1}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join('\n        ')}
-      </ol>
-    </section>`;
-
 const faq = () => `
     <section class="faq">
       <div class="section-head reveal">
@@ -187,77 +176,83 @@ const cta = ({ title = 'Don’t see your role?', text = 'We’re always happy to
     </section>`;
 
 // ---------- home ----------
-const archiveYears = (() => {
-  const by = {};
-  archived.forEach(a => { const y = projectById[a.project].year; by[y] = (by[y] || 0) + 1; });
-  return Object.entries(by).sort((a, b) => b[0] - a[0]);
-})();
+// One list, newest first: open projects with their roles as rows, then past projects fading with age.
+const pastProjects = projects.filter(p => p.status !== 'open')
+  .map((p, i) => ({ p, i })).sort((a, b) => b.p.year - a.p.year || a.i - b.i).map(x => x.p);
+const rolesIn = p => archived.filter(a => a.project === p.id).map(a => a.role);
+
+const openRow = p => `
+        <li class="prow prow--open reveal" id="open">
+          <span class="prow__year">${p.year}</span>
+          <div class="prow__body">
+            <p class="prow__status"><span class="pill" data-deadline="${p.deadline}">Open</span><span>Apply by <strong>${esc(p.deadlineLabel)}</strong></span></p>
+            <h2><a href="${projectPath(p)}">${esc(p.name)}</a></h2>
+            <p class="prow__tagline">${esc(p.tagline)}</p>
+            <ul class="rrows" role="list">
+              ${rolesOf(p.id).map(r => `<li><a class="rrow" href="${rolePath(r)}">
+                ${icons[r.icon] || rings()}
+                <span class="rrow__title">${esc(r.title)}</span>
+                <span class="rrow__count">${r.positions === 1 ? 'One position' : `${countWord(r.positions)[0].toUpperCase()}${countWord(r.positions).slice(1)} positions`}</span>
+                <span class="rrow__go">Read the call ${arrow}</span>
+              </a></li>`).join('\n              ')}
+            </ul>
+            <a class="link-arrow" href="${projectPath(p)}">About the project</a>
+          </div>
+        </li>`;
+
+// Past projects fade with age. One still running (team complete, event ahead) stays at full strength.
+const pastRow = (p, i, all) => {
+  const running = p.status === 'running';
+  const older = all.slice(0, i).filter(x => x.status !== 'running').length;
+  return `
+        <li class="prow prow--past${running ? ' prow--running' : ''}" style="--fade:${running ? 1 : Math.max(0.42, 0.92 - older * 0.045).toFixed(2)}">
+          <span class="prow__year"${i > 0 && all[i - 1].year === p.year ? ' aria-hidden="true" data-repeat' : ''}>${p.year}</span>
+          <div class="prow__body">
+            <div class="prow__what">
+              <h3>${p.url ? `<a href="${p.url}">${esc(p.name)}</a>` : esc(p.name)}</h3>
+              <p>${running && p.statusLabel ? `<span class="prow__live">${esc(p.statusLabel)}</span> ` : ''}${esc(p.blurb || p.summary || '')}</p>
+            </div>
+            <ul class="chips" role="list" aria-label="Team roles we recruited">
+              ${rolesIn(p).map(r => `<li>${esc(r)}</li>`).join('')}
+            </ul>
+          </div>
+        </li>`;
+};
 
 const home = () => page({
   path: '/',
   title: 'Join The VALE team',
   description: 'Open positions and past calls at The VALE: volunteer team roles on our leadership courses, symposia, and forums for young leaders across Europe.',
+  bodyClass: 'home',
   body: `
-    <section class="hero">
-      <div class="hero__copy">
-        <p class="eyebrow reveal">Join The VALE team</p>
-        <h1 class="reveal">Build the course that changes <span class="mark">someone</span></h1>
-        <p class="lede reveal">Every VALE project is made by a small, international team of volunteers. We recruit a new one for each project. <strong>Here’s who we’re looking for now</strong>, and everyone we’ve looked for before.</p>
-        <div class="hero__actions reveal">
-          <a class="btn" href="#open">See open roles</a>
-          <a class="link-arrow" href="/archive/">Browse past calls</a>
-        </div>
+    <section class="intro">
+      <div class="intro__copy">
+        <p class="eyebrow">Join The VALE team</p>
+        <h1>Build the course that changes <span class="mark">someone</span></h1>
+        <p class="lede">Every VALE project is made by a small, international team of volunteers. We recruit a new one for each project.</p>
       </div>
-      <div class="hero__art" aria-hidden="true">
-        ${scene}
-      </div>
+      <div class="intro__art" aria-hidden="true">${scene}</div>
     </section>
 
-    <section class="open" id="open">
-      <div class="section-head reveal">
-        <p class="eyebrow">Open now</p>
-        <h2>${openProjects.length ? 'We’re recruiting' : 'No open calls right now'}</h2>
-      </div>
-      ${openProjects.length ? openProjects.map(p => `
-      <article class="project reveal">
-        <div class="project__head">
-          <div>
-            ${p.codename ? `<p class="project__code">${esc(p.codename)}</p>` : ''}
-            <h3><a href="${projectPath(p)}">${esc(p.name)}</a></h3>
-            <p class="project__tagline">${esc(p.tagline)}</p>
+    <section class="board" aria-label="Projects and calls">
+      <p class="board__label"><span>Open now</span></p>
+      <ol class="board__list" role="list">
+        ${openProjects.length ? openProjects.map(openRow).join('') : `
+        <li class="prow prow--open prow--empty" id="open">
+          <span class="prow__year">${new Date().getFullYear()}</span>
+          <div class="prow__body">
+            <h2>No open calls right now</h2>
+            <p class="prow__tagline">Follow <a href="https://www.instagram.com/thevalecourse/">@thevalecourse</a> to hear about the next one first.</p>
           </div>
-          <div class="project__deadline">
-            <span class="pill pill--big" data-deadline="${p.deadline}">Open</span>
-            <span>Apply by <strong>${esc(p.deadlineLabel)}</strong></span>
-          </div>
-        </div>
-        <p class="project__summary">${esc(p.summary)}</p>
-        ${facts(p.facts)}
-        <div class="roles">
-          ${rolesOf(p.id).map(r => roleCard(r, { compact: true })).join('')}
-        </div>
-        <a class="link-arrow" href="${projectPath(p)}">About the project</a>
-      </article>`).join('') : `
-      <p class="empty reveal">Follow <a href="https://www.instagram.com/thevalecourse/">@thevalecourse</a> to hear about the next call first, or browse the <a href="/archive/">archive</a> to see what our teams do.</p>`}
+        </li>`}
+      </ol>
+      <p class="board__label board__label--past" id="past"><span>Where we’ve been</span></p>
+      <ol class="board__list board__list--past" role="list">
+        ${pastProjects.map(pastRow).join('')}
+      </ol>
     </section>
-${steps()}
-${offerGrid()}
 
-    <section class="past">
-      <div class="past__inner">
-        <div class="section-head reveal">
-          <p class="eyebrow eyebrow--light">The archive</p>
-          <h2>${archived.length} calls since ${archiveYears.at(-1)[0]}</h2>
-          <p class="past__lede">Trainers, house masters, interns, and co-organisers. Every team we’ve built, and what we asked of them.</p>
-        </div>
-        <ol class="years reveal" role="list">
-          ${archiveYears.map(([y, n]) => `<li><a href="/archive/#y${y}"><span class="years__y">${y}</span><span class="years__n">${n} call${n > 1 ? 's' : ''}</span></a></li>`).join('\n          ')}
-        </ol>
-        <a class="btn btn--ghost reveal" href="/archive/">Explore the archive</a>
-      </div>
-    </section>
-${faq()}
-${cta()}`,
+    <p class="aside-cta">Don’t see your role? <a href="${mail('I’d like to join The VALE team')}">Write to us</a> and tell us what you’d love to do.</p>`,
 });
 
 // ---------- project ----------
@@ -418,114 +413,6 @@ const rolePage = r => {
   });
 };
 
-// ---------- archive ----------
-const archiveGroups = (() => {
-  const ids = [...new Set(archived.map(a => a.project))];
-  return ids.map(id => projectById[id])
-    .sort((a, b) => b.year - a.year || a.kind.localeCompare(b.kind))
-    .map(p => ({ p, calls: archived.filter(a => a.project === p.id) }));
-})();
-const kinds = [...new Set(archiveGroups.map(g => g.p.kind))];
-
-const archiveIndex = () => page({
-  path: '/archive/',
-  title: 'Archive of past calls – The VALE team',
-  description: `Every team call The VALE has published since ${archiveYears.at(-1)[0]}: trainers, house masters, interns, and co-organisers for our courses, symposia, and forums.`,
-  body: `
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Team</a><span>/</span><span aria-current="page">Archive</span></nav>
-    <section class="hero hero--archive">
-      <div class="hero__copy">
-        <p class="eyebrow reveal">The archive</p>
-        <h1 class="reveal">Every team we’ve <span class="mark">ever built</span></h1>
-        <p class="lede reveal">${archived.length} calls across ${archiveGroups.length} projects since ${archiveYears.at(-1)[0]}. A record of what it takes to run The VALE, and a good way to see what our teams actually do.</p>
-      </div>
-    </section>
-
-    <section class="archive">
-      <div class="filters reveal" role="group" aria-label="Filter by type of project">
-        <button type="button" data-filter="all" aria-pressed="true">All</button>
-        ${kinds.map(k => `<button type="button" data-filter="${k}" aria-pressed="false">${k === 'Organisation' ? 'The VALE itself' : `${k}s`}</button>`).join('\n        ')}
-      </div>
-      ${archiveGroups.map(({ p, calls }, gi) => {
-        const firstOfYear = gi === 0 || archiveGroups[gi - 1].p.year !== p.year;
-        return `
-      <div class="agroup" data-kind="${p.kind}"${firstOfYear ? ` id="y${p.year}"` : ''}>
-        <header class="agroup__head reveal">
-          <span class="agroup__year">${p.year}</span>
-          <div>
-            <h2>${esc(p.name)}</h2>
-            <p>${esc(p.summary)}${p.url ? ` <a href="${p.url}">About the project</a>` : ''}</p>
-          </div>
-        </header>
-        <ul class="acalls" role="list">
-          ${calls.map(a => `<li class="acall reveal">
-            <a href="${archivePath(a)}">
-              ${a.image ? `<img class="acall__img" src="${a.image}" alt="" loading="lazy">` : ''}
-              <span class="acall__tag">Closed${a.deadline ? ` · ${esc(a.deadline)}` : ''}</span>
-              <h3>${esc(a.role)}</h3>
-              ${a.role_note ? `<p class="acall__note">${esc(a.role_note)}</p>` : ''}
-              <p>${esc(a.summary)}</p>
-              <span class="link-arrow">Read the call</span>
-            </a>
-          </li>`).join('\n          ')}
-        </ul>
-      </div>`;
-      }).join('')}
-      <p class="archive__missing reveal">Missing a call? We’re still filling gaps in the archive. If you have an old call in your inbox, <a href="${mail('A call for the archive')}">send it our way</a>.</p>
-    </section>
-${cta({ title: 'Inspired?', text: 'The archive is history. The next team is being built right now.', button: 'See open roles', subject: '' }).replace(`href="${mail('')}"`, 'href="/#open"')}`,
-});
-
-const archivePage = a => {
-  const p = projectById[a.project];
-  const fl = [
-    a.deadline && { label: 'Deadline', value: a.deadline },
-    a.dates && { label: 'Dates', value: a.dates },
-    a.location && { label: 'Location', value: a.location },
-    a.commitment && { label: 'Commitment', value: a.commitment },
-  ].filter(Boolean);
-  return page({
-    path: archivePath(a),
-    title: `${a.role} – ${p.name} (closed call)`,
-    description: a.summary,
-    body: `
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Team</a><span>/</span><a href="/archive/">Archive</a><span>/</span><span aria-current="page">${esc(a.role)}, ${p.year}</span></nav>
-    <section class="hero hero--role hero--closed">
-      <div class="hero__copy">
-        <p class="eyebrow reveal">${esc(p.name)} · Closed call</p>
-        <h1 class="reveal">${esc(a.role)}</h1>
-        ${a.role_note ? `<p class="hero__note reveal">${esc(a.role_note)}</p>` : ''}
-        <p class="lede reveal">${esc(a.summary)}</p>
-      </div>
-      ${a.image
-        ? `<figure class="hero__cover reveal"><img src="${a.image}" alt="The original ${esc(a.role)} call, ${p.year}"><span class="stamp" aria-hidden="true">Closed</span></figure>`
-        : '<div class="hero__badge hero__badge--closed reveal" aria-hidden="true"><span>Closed</span></div>'}
-    </section>
-
-    <div class="call">
-      <aside class="call__aside">
-        <div class="card card--muted">
-          <p class="card__title">${esc(p.name)}</p>
-          ${fl.length ? facts(fl) : ''}
-          <a class="btn btn--full" href="/#open">See open roles</a>
-          ${p.url ? `<a class="card__link" href="${p.url}">About the project</a>` : ''}
-        </div>
-      </aside>
-      <article class="call__main">
-        ${a.intro?.length ? `<section class="block reveal">${a.intro.map(x => `<p>${esc(x)}</p>`).join('')}</section>` : ''}
-        ${a.quote ? `<figure class="aquote reveal"><blockquote><p>${esc(a.quote.text)}</p></blockquote><figcaption>${esc(a.quote.by)}</figcaption></figure>` : ''}
-        ${a.sections.map(s => `<section class="block reveal">
-          <p class="eyebrow">${esc(s.title)}</p>
-          <ul class="checks">${s.items.map(i => `<li>${item(i)}</li>`).join('')}</ul>
-        </section>`).join('\n        ')}
-        ${a.partial ? `<section class="block reveal"><p class="note">Only the short description of this call survived. If you have the full call, <a href="${mail(`Full call: ${a.role}, ${p.name}`)}">send it to us</a> and we’ll add it here.</p></section>` : ''}
-        <p class="source reveal">${a.source.kind === 'PDF' && a.source.url ? `<a class="btn btn--ghost btn--small" href="${a.source.url}" download>Download the original call (PDF)</a>` : `Source: ${a.source.url ? `<a href="${a.source.url}">${esc(a.source.label)}</a>` : esc(a.source.label)}. Lightly edited for the archive.`}</p>
-        <a class="link-arrow reveal" href="/archive/">Back to the archive</a>
-      </article>
-    </div>`,
-  });
-};
-
 const notFound = () => page({
   path: '/404',
   title: 'Page not found – The VALE team',
@@ -535,8 +422,8 @@ const notFound = () => page({
       <div class="hero__copy">
         <p class="eyebrow">404</p>
         <h1>Lost in the <span class="mark">valley</span></h1>
-        <p class="lede">This page doesn’t exist, or the call has moved to the archive.</p>
-        <div class="hero__actions"><a class="btn" href="/">Open roles</a><a class="link-arrow" href="/archive/">The archive</a></div>
+        <p class="lede">This page doesn’t exist, or the call has closed.</p>
+        <div class="hero__actions"><a class="btn" href="/">Open roles</a><a class="link-arrow" href="/#past">Past projects</a></div>
       </div>
     </section>`,
 });
@@ -556,8 +443,6 @@ openProjects.forEach(p => {
   emit(projectPath(p), projectPage(p));
   rolesOf(p.id).forEach(r => emit(rolePath(r), rolePage(r)));
 });
-emit('/archive/', archiveIndex());
-archived.forEach(a => emit(archivePath(a), archivePage(a)));
 write('/404.html', notFound());
 
 write('/styles.css', css.replaceAll('url("assets/', 'url("/assets/'));

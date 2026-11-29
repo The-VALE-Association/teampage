@@ -25,6 +25,16 @@
       "source": "/apply/",
       "destination": "/#open",
       "permanent": false
+    },
+    {
+      "source": "/archive",
+      "destination": "/#past",
+      "permanent": false
+    },
+    {
+      "source": "/archive/:path*",
+      "destination": "/#past",
+      "permanent": false
     }
   ]
 }

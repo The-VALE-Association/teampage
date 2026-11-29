@@ -92,9 +92,9 @@
     "source": {
       "kind": "PDF",
       "label": "The original call (PDF, May 2023)",
-      "url": "/assets/calls/course-2023-trainer.pdf"
+      "url": "records/calls/course-2023-trainer.pdf"
     },
-    "image": "/assets/calls/img/course-2023-trainer.jpg",
+    "image": "records/calls/img/course-2023-trainer.jpg",
     "intro": [
       "Today, and increasingly so in the future, it is expected of a leader to be aware of their own values, to promote peace, diversity, and sustainability wherever possible, and to always put people in the focus. Empowering young leaders to lead for a peaceful, inclusive and sustainable world is in the core of The VALE’s commitment. Because leadership doesn’t begin with an organization or a position, it begins with the individual.",
       "The VALE is an advanced leadership course that has been organised in different configurations already three times (2018, 2019 and 2021) to great success. This year, it will be a leadership retreat in beautiful rural Norway from 13 to 22 October 2023 bringing together 25 participants aged 18-30. The course aims to empower volunteer leaders across Europe to become more aware, skilled, and value-driven leaders. Exploring the question of what good leadership could and should mean, the course takes the participants on a reflective journey of personal development.",
@@ -150,7 +150,7 @@
     "source": {
       "kind": "PDF",
       "label": "The original call (PDF, May 2023)",
-      "url": "/assets/calls/course-2023-house-master.pdf"
+      "url": "records/calls/course-2023-house-master.pdf"
     },
     "intro": [
       "The VALE will take place in a rural leirsted, a camping site in Norway from 13 to 22 October. The educational content will be prepared by the trainer team, the accommodation taken care of by the venue, but the meals will be taken care of by a team led by the House Master. So, the main responsibility of the house master will be the kitchen and food logistics for the 30-35 people on the site.",
@@ -160,7 +160,7 @@
       "text": "We’re hoping to offer a meaningful experience to a special person who can help us make the course possible and allow the trainer team focus more on content than survival.",
       "by": "The VALE Team"
     },
-    "image": "/assets/calls/img/course-2023-house-master.jpg"
+    "image": "records/calls/img/course-2023-house-master.jpg"
   },
   {
     "slug": "2023-social-media-intern",
@@ -208,7 +208,7 @@
     "source": {
       "kind": "PDF",
       "label": "The original call (PDF, May 2023)",
-      "url": "/assets/calls/2023-social-media-intern.pdf"
+      "url": "records/calls/2023-social-media-intern.pdf"
     },
     "quote": {
       "text": "We need someone whose creative juices are coming out of their ears. I want to go on Instagram in the morning and be thoroughly surprised and impressed because I could not for the life of me have come up with such an outrageous yet genius idea.",
@@ -218,7 +218,7 @@
       "You know your way around platforms such as TikTok, LinkedIn, and YouTube. You are interested in leveling up your skills in graphic design, podcasting, blog writing, online presence planning, and photography. We provide a line-up of accounts, our brand manual, access to pro versions of platforms such as Canva, and a bucket of vision and ambition. You get artistic freedom to make this your legacy.",
       "The VALE SoMe Intern is responsible for managing and creating continuous and engaging content on our social media platforms. These platforms are our gateway to the world of partners, participants, funders, and communities, but they are also our brand legacy."
     ],
-    "image": "/assets/calls/img/2023-social-media-intern.jpg"
+    "image": "records/calls/img/2023-social-media-intern.jpg"
   },
   {
     "slug": "2024-social-media-intern",
@@ -329,73 +329,115 @@
       "label": "thevale.eu/website-intern-call",
       "url": "https://www.thevale.eu/website-intern-call"
     },
-    "image": "/assets/calls/img/2024-website-intern.jpg"
+    "image": "records/calls/img/2024-website-intern.jpg"
   },
   {
     "slug": "symposium-2024-team-member",
     "project": "symposium-2024",
-    "role": "Symposium Team Member",
-    "summary": "Join The VALE Team to co-create our Value-Driven Leadership Symposium online in autumn 2024!",
+    "role": "Organiser",
+    "summary": "At least two dedicated organisers for the VALE 2024 Symposium, involved in every aspect of making it a success. Open to experienced organisers and first-timers alike.",
     "location": "Online",
-    "dates": "Autumn 2024 (the Symposium took place on 1 December 2024)",
-    "sections": [],
-    "partial": true,
-    "source": {
-      "kind": "Website",
-      "label": "Join page card on thevale.eu",
-      "url": "https://www.thevale.eu/join"
-    }
-  },
-  {
-    "slug": "course-2025-trainer",
-    "project": "course-2025",
-    "role": "Trainer",
-    "summary": "A skilled trainer to complement the educational team of our residential training course 2025, with two leadership retreat modules for 25 participants aged 18–30.",
-    "dates": "Module 1: 12-16 February 2025 (Estonia); Module 2: 24-29 March 2025 (France)",
-    "location": "Estonia and France",
-    "deadline": "9 June 2024",
-    "commitment": "Expected workload split: pre-course planning/creating 40%, during course 50%, post-course reporting 10%. Two modules plus +1 day either side.",
+    "dates": "Project from July 2024; Symposium in autumn 2024 (it took place on 1 December 2024)",
     "sections": [
       {
         "title": "What you would do",
         "items": [
-          "Pre-course planning and creating sessions (approx. 40% of workload)",
-          "Work during the course (approx. 50%)",
-          "Post-course reporting (approx. 10%)",
-          "Prepare sessions in joint format and take part in online preparatory sessions before the course",
-          "Take an equal stake in delivering the educational content unless otherwise agreed"
+          "Setting objectives: Define the goals and outcomes for the symposium.",
+          "Content creation: Develop and curate engaging sessions and materials.",
+          "Participant recruitment: Attract and communicate with potential participants.",
+          "Platform selection: Choose and manage the virtual platform for the event.",
+          "Logistics management: Oversee the event logistics to ensure a smooth experience.",
+          "Event facilitation: Lead and coordinate activities during the symposium.",
+          "Evaluation: Gather feedback and assess the event’s success.",
+          "You will work closely with a member of The VALE Core Team, who will be a part of the Symposium project team and provide guidance and support throughout the process."
         ]
       },
       {
         "title": "Who we were looking for",
         "items": [
-          "An accomplished trainer & facilitator - definitely with more than a few orientations and volunteer trainings under your belt",
+          "A solid understanding of value-driven leadership principles, with a keen interest in exploring these concepts further (being an alumnus of a related course is a big plus! 😉)",
+          "Enthusiasm for creating a high-quality, impactful event",
+          "A positive attitude towards teamwork, combined with the ability to take responsibility for individual tasks",
+          "Experience or a strong curiosity in organising virtual events",
+          "Passion for promoting value-driven leadership and youth empowerment to a wider audience"
+        ]
+      },
+      {
+        "title": "Why get involved",
+        "items": [
+          "Contribute to meaningful conversations: Help shape discussions on leadership that inspire and empower young leaders.",
+          "Enhance your skills: Gain hands-on experience in organising a large-scale virtual event, from planning to execution.",
+          "Expand your network: Connect with like-minded individuals and leaders from across Europe and beyond.",
+          "Certification: Receive a certificate recognising your contribution and efforts.",
+          "Be part of something big: Play a crucial role in an event that seeks to make a real impact in the field of youth leadership."
+        ]
+      }
+    ],
+    "source": {
+      "kind": "Internal",
+      "label": "The VALE’s internal archive of past calls"
+    },
+    "role_note": "Two positions · online",
+    "deadline": "20 July 2024",
+    "commitment": "Organising efforts will begin in July and continue until the event is successfully concluded.",
+    "intro": [
+      "Are you passionate about youth empowerment and value-driven leadership, and want to spread its impact to more people? Whether you're an experienced organiser or eager to dive into event planning for the first time, we have an exciting opportunity for you!",
+      "The VALE Leadership Symposium is an annual event dedicated to exploring and promoting value-driven leadership among youth. With the third edition being planned for the fall of 2024, this dynamic event will bring together leaders and changemakers from various international and national organisations. The specifics of the program will be much up to the organisers to decide, but in previous editions we’ve had sessions filled with enlightening discussions, interactive workshops, and invaluable networking opportunities on various topics related to value-driven leadership. To maximize the international involvement, this time the Symposium will be held virtually.",
+      "We are seeking at least two dedicated individuals to join our team as organisers for the VALE 2024 Symposium. As an organiser, you will be involved in every aspect of making the symposium a success, including:"
+    ]
+  },
+  {
+    "slug": "course-2025-trainer",
+    "project": "course-2025",
+    "role": "Trainer",
+    "summary": "Two leadership retreat modules in Estonia and France, bringing together 25 participants aged 18–30. “But for that, we need more trainers. We need you.”",
+    "dates": "12–16 February 2025 and 24–29 March 2025",
+    "location": "Estonia and France",
+    "deadline": "9 June 2024",
+    "commitment": "About 40% pre-course planning and creating, 50% work during the course, and 10% post-course reporting.",
+    "sections": [
+      {
+        "title": "Are you the superstar we’re looking for? You just might be, if you are…",
+        "items": [
+          "An accomplished trainer & facilitator – definitely with more than a few orientations and volunteer trainings under your belt",
           "Experienced in the non-formal education approach",
           "Excited about The VALE mission and a believer in a value-based leadership approach",
           "A leader in your own right, preferably experienced in leading large and diverse groups of people, ideally within and outside of YFU",
           "Between 20 and 35 years old",
           "Able to dazzle people in fluent English",
-          "Physically available during the course dates (12-16 February 2025 and 24-29 March 2025) and can arrive and depart +1 day earlier & later",
-          "Willing to commit to preparing sessions in joint format and participating in online preparatory sessions before the course",
-          "Located in Europe, or can travel independently to Europe from where your cost of travel will be covered"
+          "Physically available during the course dates, (12th-16th of February 2025 and 24th-29th of March 2025) and can arrive and depart +1 day earlier & later.",
+          "Willing to commit to preparing sessions in joint format and participating in online preparatory sessions before the course.",
+          "Located in Europe, or can travel independently to Europe from where your cost of travel will be covered."
         ]
       },
       {
         "title": "What we offered",
         "items": [
-          "Join us in-person in Estonia and France, paid by us",
+          "Join us in-person in Estonia and France, paid by us. It'll be a treat to spend that time in beautiful locations carefully selected for the course.",
           "Hands-on experience & competence-building in non-formal education, facilitation and trainer skills",
-          "Immersion in a leadership-themed environment during the course and the prep phase",
-          "Join an international organising team with 60+ years of combined leadership experience and meet young volunteer leaders",
-          "Match your actions and values by giving your time to something you believe in",
-          "A great experience to put on the CV - and a letter of recommendation if needed"
+          "You will immerse yourself in leadership-themed environment not only during the course but also in the prep phase. You should be looking to challenge us with your own ideas and to be challenged in return. We are looking for trainers with an equal stake in delivering the educational content - unless otherwise agreed.",
+          "Join our super ambitious and fun international organising team with more than 60+ years of combined leadership experience, and meet a fantastic group of young volunteer leaders! You will feel inspired!",
+          "Match your actions and values by giving your time and love towards something you believe in - skilled young people ready to lead the world.",
+          "A great experience to put on the CV – and trust us, we will write an amazing letter of recommendation if needed."
         ]
       }
     ],
     "source": {
-      "kind": "Canva",
-      "label": "Canva design “Call for trainers 2025”"
-    }
+      "kind": "PDF",
+      "label": "The original call (PDF, May 2024)",
+      "url": "records/calls/course-2025-trainer.pdf"
+    },
+    "intro": [
+      "Today, and increasingly so in the future, it is expected of a leader to be aware of their own values, to promote peace, diversity, and sustainability wherever possible, and to always put people in the focus. Empowering young leaders to lead for a peaceful, inclusive and sustainable world is in the core of The VALE’s commitment. Because leadership doesn’t begin with an organization or a position, it begins with the individual.",
+      "Every person has the capacity to positively influence the world around them, creating ripple effects amongst friends, family, school, community – as well as in arenas that extend far beyond their immediate proximity. We believe it is essential to empower youth workers with the necessary tools and networks to do this. The foundation of this changemaking is personal leadership: a person’s knowledge, skills, and attitudes related to their ability to lead themselves and others.",
+      "However, it is our firm view that the development of one’s personal leadership cannot simply be reduced to being a byproduct of their work and commitments for organisations. On the contrary, it is a whole field of competence of its own that needs to be actively nourished.",
+      "This simple, yet profoundly powerful insight is what sparked the conception of The VALE course. With it, we are aiming to bring the participants with us on a profound learning journey to better understand and develop their personal leadership skills, to help them become the value-driven leaders our common future needs.",
+      "With this transformational training course, we seek to move beyond the classical leadership training book by prioritizing depth and impact to help participants grow their leadership competencies and understand the personal values that guide them – empowering them in their everyday leadership, volunteer work, and in positively shaping the world around them.",
+      "The VALE is an advanced leadership course that has been organised in different configurations already four times (2018, 2019, 2021 and 2023) to great success. This time, it will be two leadership retreat modules in Estonia and France, 12th-16th of February 2025 and 24th-29th of March 2025 respectively, bringing together 25 participants aged 18-30.",
+      "The course aims to empower volunteer leaders across Europe to become more aware, skilled, and value-driven leaders. Exploring the question of what good leadership could and should mean, the course takes the participants on a reflective journey of personal development.",
+      "But for that, we need more trainers. We need you."
+    ],
+    "image": "records/calls/img/course-2025-trainer.jpg"
   },
   {
     "slug": "course-2025-maitre-de-maison",
@@ -446,9 +488,9 @@
     "source": {
       "kind": "PDF",
       "label": "The original call (PDF, January 2025)",
-      "url": "/assets/calls/course-2025-maitre-de-maison.pdf"
+      "url": "records/calls/course-2025-maitre-de-maison.pdf"
     },
-    "image": "/assets/calls/img/course-2025-maitre-de-maison.jpg",
+    "image": "records/calls/img/course-2025-maitre-de-maison.jpg",
     "quote": {
       "text": "Much like Remy in Ratatouille, the MdM will turn their vision into delicious reality – but they won’t have to do it alone!",
       "by": "The call"
@@ -507,7 +549,7 @@
       "label": "thevale.eu/call-for-symposium-team-2025",
       "url": "https://www.thevale.eu/call-for-symposium-team-2025"
     },
-    "image": "/assets/calls/img/symposium-2025-co-organiser.jpg"
+    "image": "records/calls/img/symposium-2025-co-organiser.jpg"
   },
   {
     "slug": "course-2026-trainer",
@@ -598,7 +640,7 @@
       "label": "thevale.eu/call-for-trainer-2026",
       "url": "https://www.thevale.eu/call-for-trainer-2026"
     },
-    "image": "/assets/calls/img/course-2026-trainer.jpg"
+    "image": "records/calls/img/course-2026-trainer.jpg"
   },
   {
     "slug": "forum-2026-co-organiser",
@@ -697,6 +739,6 @@
       "label": "thevale.eu/call-for-forum-team-2026",
       "url": "https://www.thevale.eu/call-for-forum-team-2026"
     },
-    "image": "/assets/calls/img/forum-2026-co-organiser.jpg"
+    "image": "records/calls/img/forum-2026-co-organiser.jpg"
   }
 ]

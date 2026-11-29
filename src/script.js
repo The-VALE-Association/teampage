@@ -1,4 +1,4 @@
-// The VALE – team page interactions: scroll reveals, deadline countdowns, archive filters,
+// The VALE – team page interactions: scroll reveals, deadline countdowns,
 // the Tally embed, the Instagram feed and click ripples. Motion is switched off under prefers-reduced-motion.
 (() => {
   const root = document.documentElement;
@@ -45,15 +45,6 @@
       if (days <= 7) el.classList.add('is-urgent');
     }
   });
-
-  // Archive filters: show the projects of one kind
-  const chips = document.querySelectorAll('[data-filter]');
-  const groups = document.querySelectorAll('[data-kind]');
-  chips.forEach(chip => chip.addEventListener('click', () => {
-    const kind = chip.dataset.filter;
-    chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
-    groups.forEach(g => { g.hidden = kind !== 'all' && g.dataset.kind !== kind; });
-  }));
 
   // Tally: load the embed script once an application form is on the page
   if (document.querySelector('iframe[data-tally-src]')) {
