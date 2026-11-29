@@ -403,3 +403,12 @@
 @media (prefers-reduced-motion: reduce) {
   .pill::before { animation: none; }
 }
+
+/* ---------- archive quote ---------- */
+.aquote { margin: 0 0 2.2rem; padding: 1.6rem 1.8rem; background: var(--teal-light); border: 2px solid var(--black); border-radius: var(--radius); box-shadow: 5px 5px 0 var(--black); }
+.aquote blockquote { margin: 0; }
+.aquote p { margin: 0; font-family: var(--font-title); font-size: clamp(1.3rem, 2.2vw, 1.8rem); line-height: 1.2; }
+.aquote p::before { content: "“"; color: var(--orange); font-weight: 900; }
+.aquote p::after { content: "”"; color: var(--orange); font-weight: 900; }
+.aquote figcaption { margin-top: .8rem; font-family: var(--font-title); text-transform: uppercase; letter-spacing: .16em; font-size: .75rem; color: var(--grey-dark); }
+.aquote figcaption::before { content: "– "; }

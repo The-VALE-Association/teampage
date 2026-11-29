@@ -510,12 +510,13 @@ const archivePage = a => {
       </aside>
       <article class="call__main">
         ${a.intro?.length ? `<section class="block reveal">${a.intro.map(x => `<p>${esc(x)}</p>`).join('')}</section>` : ''}
+        ${a.quote ? `<figure class="aquote reveal"><blockquote><p>${esc(a.quote.text)}</p></blockquote><figcaption>${esc(a.quote.by)}</figcaption></figure>` : ''}
         ${a.sections.map(s => `<section class="block reveal">
           <p class="eyebrow">${esc(s.title)}</p>
           <ul class="checks">${s.items.map(i => `<li>${item(i)}</li>`).join('')}</ul>
         </section>`).join('\n        ')}
         ${a.partial ? `<section class="block reveal"><p class="note">Only the short description of this call survived. If you have the full call, <a href="${mail(`Full call: ${a.role}, ${p.name}`)}">send it to us</a> and we’ll add it here.</p></section>` : ''}
-        <p class="source reveal">Source: ${a.source.url ? `<a href="${a.source.url}">${esc(a.source.label)}</a>` : esc(a.source.label)}. Lightly edited for the archive.</p>
+        <p class="source reveal">${a.source.kind === 'PDF' && a.source.url ? `<a class="btn btn--ghost btn--small" href="${a.source.url}" download>Download the original call (PDF)</a>` : `Source: ${a.source.url ? `<a href="${a.source.url}">${esc(a.source.label)}</a>` : esc(a.source.label)}. Lightly edited for the archive.`}</p>
         <a class="link-arrow reveal" href="/archive/">Back to the archive</a>
       </article>
     </div>`,
