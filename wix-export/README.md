@@ -1,5 +1,7 @@
 # The VALE – Wix archive of join & recruitment calls
 
+> ⚠️ **Temporary handoff – contains personal data.** See [`CLEANUP-REQUIRED.md`](CLEANUP-REQUIRED.md): no PII on GitHub; this repo gets purged and replaced by a new one before the work counts as done.
+
 Exported 29 Nov 2026 from the Wix editor and dashboard of thevale.eu (read-only), for the team.thevale.eu migration.
 Scope: every call to **join** The VALE that I could find, either as a team member (trainer, co-organiser, intern, Maître de Maison/House Master) or as a participant.
 
