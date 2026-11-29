@@ -460,6 +460,7 @@ const archiveIndex = () => page({
         <ul class="acalls" role="list">
           ${calls.map(a => `<li class="acall reveal">
             <a href="${archivePath(a)}">
+              ${a.image ? `<img class="acall__img" src="${a.image}" alt="" loading="lazy">` : ''}
               <span class="acall__tag">Closed${a.deadline ? ` · ${esc(a.deadline)}` : ''}</span>
               <h3>${esc(a.role)}</h3>
               ${a.role_note ? `<p class="acall__note">${esc(a.role_note)}</p>` : ''}
@@ -496,7 +497,9 @@ const archivePage = a => {
         ${a.role_note ? `<p class="hero__note reveal">${esc(a.role_note)}</p>` : ''}
         <p class="lede reveal">${esc(a.summary)}</p>
       </div>
-      <div class="hero__badge hero__badge--closed reveal" aria-hidden="true"><span>Closed</span></div>
+      ${a.image
+        ? `<figure class="hero__cover reveal"><img src="${a.image}" alt="The original ${esc(a.role)} call, ${p.year}"><span class="stamp" aria-hidden="true">Closed</span></figure>`
+        : '<div class="hero__badge hero__badge--closed reveal" aria-hidden="true"><span>Closed</span></div>'}
     </section>
 
     <div class="call">

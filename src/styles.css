@@ -412,3 +412,23 @@
 .aquote p::after { content: "”"; color: var(--orange); font-weight: 900; }
 .aquote figcaption { margin-top: .8rem; font-family: var(--font-title); text-transform: uppercase; letter-spacing: .16em; font-size: .75rem; color: var(--grey-dark); }
 .aquote figcaption::before { content: "– "; }
+
+/* ---------- archive cover images ---------- */
+.acall__img {
+  width: calc(100% + 2.6rem); max-width: none; margin: -1.3rem -1.3rem .6rem; aspect-ratio: 16 / 9;
+  object-fit: cover; object-position: top; border-bottom: 2px solid var(--black);
+  border-radius: calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0 0;
+  filter: grayscale(.35); transition: filter .3s;
+}
+.acall a:hover .acall__img { filter: none; }
+.hero__cover { position: relative; margin: 0; justify-self: center; width: min(100%, 340px); }
+.hero__cover img {
+  width: 100%; border: 2px solid var(--black); border-radius: var(--radius);
+  box-shadow: 8px 8px 0 var(--black); transform: rotate(2deg); background: var(--white);
+}
+.hero__cover .stamp {
+  position: absolute; left: -18px; bottom: 22px; padding: .35em .9em;
+  background: var(--white); border: 3px solid var(--grey-dark); border-radius: 10px; transform: rotate(-10deg);
+  font-family: var(--font-title); font-weight: 900; text-transform: uppercase; letter-spacing: .16em; color: var(--grey-dark);
+}
+@media (max-width: 960px) { .hero--role .hero__cover { display: block; width: min(70%, 280px); margin: 1rem auto 0; } }
