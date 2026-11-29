@@ -393,7 +393,7 @@ const rolePage = r => {
         <div class="apply__head reveal">
           <p class="eyebrow">Ready to join?</p>
           <h2>Apply to be our ${esc(r.title.toLowerCase())}</h2>
-          <p>If you’ve read this call all the way to here, that’s a great sign you should apply. It takes about 5 minutes: just the basics, and we get to know each other properly in a conversation. Apply by <strong>${esc(p.deadlineLabel)}</strong>.</p>
+          <p>If you’ve read this call all the way to here, that’s a great sign you should apply. It takes about 10 minutes: short questions, and we get to know each other properly in a conversation. Apply by <strong>${esc(p.deadlineLabel)}</strong>.</p>
           <p class="apply__q">Questions? Write to <a href="${mail(`Question: ${r.title}, ${p.name}`)}">${esc(site.contact)}</a>. If you’d rather talk, leave your number and we’ll gladly call you.</p>
         </div>
         ${embed}
