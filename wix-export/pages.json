@@ -1,0 +1,668 @@
+[
+  {
+    "name": "Course 2026",
+    "url_slug": "course-2026",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Schedule",
+    "url_slug": "schedule",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "Forum Comments",
+    "url_slug": "forum-comments",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "My Posts",
+    "url_slug": "my-posts",
+    "hidden": true,
+    "published": true,
+    "members_only": true,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "Tasks (List)",
+    "url_slug": "news-1-list",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Course 2023",
+    "url_slug": "course-2023",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Projects",
+    "url_slug": "projects",
+    "hidden": false,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Checkout",
+    "url_slug": "checkout",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "PAX Portal 2025",
+    "url_slug": "paxportal",
+    "hidden": false,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Symposium 2025",
+    "url_slug": "symposium-2025",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Members",
+    "url_slug": "members",
+    "hidden": false,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "Call for participants for 2025",
+    "url_slug": "participate",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Logistics",
+    "url_slug": "paxportal-logistics",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Product Page",
+    "url_slug": "product-page",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "My Addresses",
+    "url_slug": "my-addresses",
+    "hidden": true,
+    "published": true,
+    "members_only": true,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "Category Page",
+    "url_slug": "category-page",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "Call for Forum Team 2026",
+    "url_slug": "call-for-forum-team-2026",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Website Intern 2024",
+    "url_slug": "website-intern-call",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Settings",
+    "url_slug": "settings",
+    "hidden": true,
+    "published": true,
+    "members_only": true,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "Before",
+    "url_slug": "paxportal-before",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "My Wallet",
+    "url_slug": "my-wallet",
+    "hidden": true,
+    "published": true,
+    "members_only": true,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "Become A Patron",
+    "url_slug": "copy-of-become-a-member",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Group Page",
+    "url_slug": "group",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "Symposium 2026",
+    "url_slug": "symposium-2026",
+    "hidden": true,
+    "published": true,
+    "members_only": true,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Tasks (Item)",
+    "url_slug": "news-1-item",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "During 2023",
+    "url_slug": "during-2023",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "People",
+    "url_slug": "people",
+    "hidden": true,
+    "published": true,
+    "members_only": true,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Blog",
+    "url_slug": "blog",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "Thank You Page",
+    "url_slug": "thank-you-page",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "Groups",
+    "url_slug": "groups",
+    "hidden": false,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "Forum Posts",
+    "url_slug": "forum-posts",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "Symposium 2023",
+    "url_slug": "symposium-2023",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Post",
+    "url_slug": "post",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "Lab 2026",
+    "url_slug": "lab-2026",
+    "hidden": true,
+    "published": true,
+    "members_only": true,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "During",
+    "url_slug": "paxportal-during",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "PAX Portal 2026",
+    "url_slug": "pax-portal-2026",
+    "hidden": false,
+    "published": true,
+    "members_only": true,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Symposium 2022",
+    "url_slug": "symposium-2022",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "After",
+    "url_slug": "paxportal-after",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Fullscreen Page",
+    "url_slug": "fullscreen-page",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "Symposium 2024",
+    "url_slug": "symposium-2024",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Course 2021",
+    "url_slug": "course-2021",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "People",
+    "url_slug": "paxportal-people",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Logistics 2023",
+    "url_slug": "logistics-2023",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "After 2023",
+    "url_slug": "after-2023",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Become A Member",
+    "url_slug": "membership",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Profile",
+    "url_slug": "profile-1",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "The Board",
+    "url_slug": "teams",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Forum",
+    "url_slug": "forum",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "Cart Page",
+    "url_slug": "cart-page",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "Course 2025",
+    "url_slug": "course-2025",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "About",
+    "url_slug": "about",
+    "hidden": false,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Events",
+    "url_slug": "event-list",
+    "hidden": false,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "Forum 2026",
+    "url_slug": "forum-2026",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "My Orders",
+    "url_slug": "my-orders",
+    "hidden": true,
+    "published": true,
+    "members_only": true,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "Tulle Test",
+    "url_slug": "tulle-test",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "PAX Portal 2023",
+    "url_slug": "paxportal-2023",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Event Details & Registration",
+    "url_slug": "event-details",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "Privacy Policy",
+    "url_slug": "privacy-policy",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "People 2023",
+    "url_slug": "people-2023",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Join",
+    "url_slug": "join",
+    "hidden": false,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "My Account",
+    "url_slug": "my-account",
+    "hidden": true,
+    "published": true,
+    "members_only": true,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "Alexa Test",
+    "url_slug": "alexa-test",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Call for Trainer 2026",
+    "url_slug": "call-for-trainer-2026",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Followers",
+    "url_slug": "followers",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "My Subscriptions",
+    "url_slug": "my-subscriptions",
+    "hidden": true,
+    "published": true,
+    "members_only": true,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "Home",
+    "url_slug": "home",
+    "hidden": false,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Logistics",
+    "url_slug": "logistics",
+    "hidden": true,
+    "published": true,
+    "members_only": true,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Safety & Security Policy",
+    "url_slug": "safety-policy",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Call for Symposium Team 2025",
+    "url_slug": "call-for-symposium-team-2025",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Notifications",
+    "url_slug": "notifications",
+    "hidden": true,
+    "published": true,
+    "members_only": true,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "Before 2023",
+    "url_slug": "before-2023",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Services",
+    "url_slug": "services",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": false
+  },
+  {
+    "name": "Events",
+    "url_slug": "events",
+    "hidden": true,
+    "published": true,
+    "members_only": false,
+    "password_protected": false,
+    "app_page": true
+  },
+  {
+    "name": "My Groups",
+    "url_slug": "my-groups",
+    "hidden": true,
+    "published": true,
+    "members_only": true,
+    "password_protected": false,
+    "app_page": true
+  }
+]
