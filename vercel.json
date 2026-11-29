@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "public",
+  "installCommand": "",
+  "framework": null,
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/join", "destination": "/", "permanent": false },
+    { "source": "/apply", "destination": "/#open", "permanent": false }
+  ]
+}

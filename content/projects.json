@@ -1,0 +1,108 @@
+[
+  {
+    "id": "course-2027",
+    "name": "The VALE Course 2027",
+    "kind": "Course",
+    "year": 2027,
+    "status": "open",
+    "codename": "IGNITE!",
+    "tagline": "Our flagship leadership course comes to the Nordics",
+    "summary": "Two residential modules, a month of real-world practice in between, and a group of young leaders from non-profit and civil society work across the Nordic and Baltic region. We’re building the team that makes it happen.",
+    "about": [
+      "The VALE Course is an advanced leadership course for young volunteer leaders. Since 2018 we have run six editions across countries like Norway, Estonia, France, and Czechia, reaching more than 130 alumni from 29 nationalities.",
+      "For 2027, we’re bringing the course to the Nordics with support from Demos, Nordic Culture Point’s programme for Nordic civil society cooperation, together with partners such as Youth For Understanding and Global Shapers hubs in the region.",
+      "The course goes deep: self-awareness, values-based decision-making, team dynamics, and how to lead change in complex environments. Participants call it transformative. The team is a big part of why."
+    ],
+    "facts": [
+      { "label": "When", "value": "Late August to late October 2027" },
+      { "label": "Where", "value": "The Nordics (venues to be confirmed)" },
+      { "label": "Format", "value": "Two residential modules with an experiential phase in between" },
+      { "label": "Funded by", "value": "Nordic Culture Point (Demos)" }
+    ],
+    "deadline": "2027-01-06",
+    "deadlineLabel": "6 January 2027",
+    "team": "Three project coordinators are already on board. We’re looking for four more people to complete the team: two trainers, one logistics lead, and one comms lead.",
+    "timeline": [
+      { "when": "Dec 2026 – Jan 2027", "what": "Team call open", "note": "Apply by 6 January 2027." },
+      { "when": "January 2027", "what": "Conversations and interviews", "note": "The team is complete by the end of January." },
+      { "when": "March 2027", "what": "Prep weekend in Sweden", "note": "Two nights together to plan the course." },
+      { "when": "May – June 2027", "what": "Participant call and selection", "note": "We find the group of young leaders." },
+      { "when": "Late Aug – late Oct 2027", "what": "The course", "note": "Two residential modules and the experiential phase in between." },
+      { "when": "After the course", "what": "Follow-up", "note": "Evaluation, reporting, and celebrating." }
+    ],
+    "contact": "contact@thevale.eu",
+    "url": null
+  },
+  {
+    "id": "forum-2026",
+    "name": "The VALE Forum 2026",
+    "kind": "Forum",
+    "year": 2026,
+    "summary": "A brand new format: a one-day public Symposium on hybrid leadership, framed by a four-day Lab for our community. Gut Schöneworth near Hamburg, 2–6 December 2026.",
+    "url": "https://www.thevale.eu/forum-2026"
+  },
+  {
+    "id": "course-2026",
+    "name": "The VALE Course 2026",
+    "kind": "Course",
+    "year": 2026,
+    "summary": "A three-month leadership journey for 22 international youth workers and changemakers on the challenges of remote leadership, with modules in Czechia and Kirkenes, Norway.",
+    "url": "https://www.thevale.eu/course-2026"
+  },
+  {
+    "id": "symposium-2025",
+    "name": "The VALE Symposium 2025",
+    "kind": "Symposium",
+    "year": 2025,
+    "summary": "The fourth annual VALE Leadership Symposium, held online in December 2025.",
+    "url": "https://www.thevale.eu/symposium-2025"
+  },
+  {
+    "id": "course-2025",
+    "name": "The VALE Course 2025",
+    "kind": "Course",
+    "year": 2025,
+    "summary": "A six-week residential leadership programme for 23 young leaders, with modules in France and Estonia.",
+    "url": "https://www.thevale.eu/course-2025"
+  },
+  {
+    "id": "symposium-2024",
+    "name": "The VALE Symposium 2024",
+    "kind": "Symposium",
+    "year": 2024,
+    "summary": "The third annual Symposium, online on 1 December 2024, all about transformative leadership.",
+    "url": "https://www.thevale.eu/symposium-2024"
+  },
+  {
+    "id": "org-2024",
+    "name": "The VALE team 2024",
+    "kind": "Organisation",
+    "year": 2024,
+    "summary": "Roles that keep The VALE itself running, between and across projects.",
+    "url": null
+  },
+  {
+    "id": "course-2023",
+    "name": "The VALE Course 2023",
+    "kind": "Course",
+    "year": 2023,
+    "summary": "Participants from all corners of the globe gathered in Norway to dive into leading with values and driving social impact.",
+    "url": "https://www.thevale.eu/course-2023"
+  },
+  {
+    "id": "org-2023",
+    "name": "The VALE team 2023",
+    "kind": "Organisation",
+    "year": 2023,
+    "summary": "Roles that keep The VALE itself running, between and across projects.",
+    "url": null
+  },
+  {
+    "id": "course-2021",
+    "name": "The VALE Course 2021",
+    "kind": "Course",
+    "year": 2021,
+    "summary": "The first edition of our leadership development programme, with modules in Denmark and Estonia.",
+    "url": "https://www.thevale.eu/course-2021"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "domain": "https://team.thevale.eu",
+  "contact": "contact@thevale.eu",
+  "offer": [
+    { "title": "Your costs, covered", "text": "Travel to the prep meeting and the modules, accommodation, and meals are paid by the project." },
+    { "title": "Real responsibility", "text": "You own your area from start to finish. Hands-on experience you can’t get in a classroom." },
+    { "title": "An extraordinary team", "text": "An ambitious, international, and genuinely fun team with decades of combined leadership experience." },
+    { "title": "Growth, on purpose", "text": "Mentorship from experienced trainers, feedback that helps, and a letter of recommendation if you need one." }
+  ],
+  "steps": [
+    { "title": "Read the call", "text": "Every role has its own page. Read it to the end. If you’ve made it that far, it’s a good sign." },
+    { "title": "Apply in 15 minutes", "text": "A short form: who you are, why this role, and what you’ve done before. No CV formatting needed." },
+    { "title": "Let’s talk", "text": "We read every application ourselves and invite people we’d like to meet for a conversation." },
+    { "title": "Welcome aboard", "text": "You join the team, meet everyone at the prep meeting, and we build the project together." }
+  ],
+  "faq": [
+    { "q": "Do I need to be a VALE alum?", "a": "No. Many of our team members are alumni, but plenty are not. A connection to The VALE is a bonus, never a requirement." },
+    { "q": "Is it paid?", "a": "Our team roles are volunteer-based. The project covers your travel, accommodation, and meals for prep meetings and modules. If a role comes with a stipend or honorarium, the call says so." },
+    { "q": "How much time does it take?", "a": "It depends on the role and the phase of the project. Each call describes the commitment, and the workload grows as the project gets closer." },
+    { "q": "Can I apply for more than one role?", "a": "Yes. Send one application per role, and tell us in each which one excites you most." },
+    { "q": "I have a question before I apply.", "a": "Great. Write to contact@thevale.eu, or ask for a call and we’ll gladly take one." }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "thevale-teampage",
+  "private": true,
+  "description": "team.thevale.eu – open positions and the archive of past calls at The VALE",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs && python3 -m http.server 8000 --directory public"
+  },
+  "engines": { "node": ">=18" }
+}

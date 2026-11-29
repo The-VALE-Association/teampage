@@ -1,0 +1,187 @@
+[
+  {
+    "id": "trainer",
+    "project": "course-2027",
+    "title": "Trainer",
+    "positions": 2,
+    "icon": "spark",
+    "tally": "PROLOB",
+    "teaser": "Design and lead the learning journey: sessions, reflection groups, coaching, and the moments participants remember for years.",
+    "intro": [
+      "Trainers are the heart of The VALE Course. You co-design the educational framework with the rest of the team, then bring it to life in the room: facilitating workshops, guiding reflection groups, coaching participants through their experiential phase, and holding space when things get real.",
+      "We’re looking for two trainers to join our three project coordinators, who are trainers themselves. In a dream world, you can design, facilitate, coach, and debrief, and you’re not afraid of a difficult conversation."
+    ],
+    "facts": [
+      { "label": "Positions", "value": "2 trainers" },
+      { "label": "Commitment", "value": "Prep from spring 2027, both modules, follow-up" },
+      { "label": "Location", "value": "Remote prep, residential modules in the Nordics" },
+      { "label": "Costs", "value": "Travel, accommodation and meals covered" }
+    ],
+    "responsibilities": [
+      {
+        "title": "Preparation and design",
+        "share": "~40%",
+        "items": [
+          "Join the in-person prep weekend in Sweden in March 2027 and regular online team check-ins",
+          "Co-design the course flow, learning outcomes, and methods, based on The VALE’s non-formal education framework",
+          "Create reflection exercises and inclusive, engaging session materials",
+          "Review participants’ preparatory assignments and self-assessments"
+        ]
+      },
+      {
+        "title": "Delivery and facilitation",
+        "share": "~50%",
+        "items": [
+          "Facilitate workshops at both residential modules",
+          "Guide a reflection group of participants through the whole course",
+          "Coach participants and support peer facilitators during the experiential phase",
+          "Handle sensitive topics, conflict, or participants in distress with care"
+        ]
+      },
+      {
+        "title": "Follow-up and evaluation",
+        "share": "~10%",
+        "items": [
+          "Contribute to evaluation, the final report, and participant learning documentation",
+          "Join team debriefs, and mentor participants on their follow-up projects"
+        ]
+      }
+    ],
+    "profile": [
+      "Trainer experience, especially in non-formal education",
+      "Experience designing educational frameworks and learning journeys",
+      "Comfortable creating reflection exercises, debriefing, and coaching",
+      "Know-how in group dynamics and virtual teamwork",
+      "Topical knowledge in value-based or leadership education",
+      "Experience with public speaking",
+      "Able to handle sensitive topics, conflict, or participants in distress",
+      "Fluent in English, and excited about The VALE’s mission"
+    ],
+    "bonus": [
+      "A connection to The VALE’s projects, as an alum or team member",
+      "Experience with youth work or civil society in the Nordic or Baltic countries"
+    ]
+  },
+  {
+    "id": "logistics",
+    "project": "course-2027",
+    "title": "Logistics Lead",
+    "positions": 1,
+    "icon": "compass",
+    "tally": "Z9aXae",
+    "teaser": "Venues, travel, materials, and everything on site. You make sure the trainers can focus on the content.",
+    "intro": [
+      "Behind every great course is someone who knows where everyone is sleeping, how they get there, and where the spare markers are. For 2027, we’re trying something new: a dedicated logistics lead, so our trainers can focus on content.",
+      "You’ll own venues, travel, and on-site logistics, work closely with the project coordinators who handle finance, and be the calm person on site who already has a plan B."
+    ],
+    "facts": [
+      { "label": "Positions", "value": "1 logistics lead" },
+      { "label": "Commitment", "value": "Prep from spring 2027, on site at both modules" },
+      { "label": "Location", "value": "Remote prep, residential modules in the Nordics" },
+      { "label": "Costs", "value": "Travel, accommodation and meals covered" }
+    ],
+    "responsibilities": [
+      {
+        "title": "Before the course",
+        "share": null,
+        "items": [
+          "Coordinate venues and be the team’s contact with venue staff",
+          "Coordinate travel for participants and the team",
+          "Buy what we need: materials, merch, and the occasional emergency snacks",
+          "Plan on-site logistics, with accessibility in mind from the start"
+        ]
+      },
+      {
+        "title": "On site",
+        "share": null,
+        "items": [
+          "Run the practical side of both residential modules",
+          "Handle the admin: room lists, receipts, and hunting down boarding passes",
+          "Solve problems as they come up (because they always do)"
+        ]
+      },
+      {
+        "title": "Throughout",
+        "share": null,
+        "items": [
+          "Keep a structured overview of every moving part, so the whole team can find what they need",
+          "Coordinate expense reimbursements with the finance team",
+          "Help keep us in line with the grant’s rules (we’ll show you how)"
+        ]
+      }
+    ],
+    "profile": [
+      "Experience coordinating venues, travel, or events for groups",
+      "Organised, and you enjoy keeping things structured",
+      "Able to plan in detail in advance, and improvise on the spot",
+      "Comfortable with spreadsheets or similar tools",
+      "Reliable, and you follow through on commitments",
+      "Social and easy to work with",
+      "Fluent in English"
+    ],
+    "bonus": [
+      "A driving licence, and you’re comfortable driving abroad",
+      "Experience with grant-funded projects (not needed, we’ll teach you)"
+    ]
+  },
+  {
+    "id": "comms",
+    "project": "course-2027",
+    "title": "Comms Lead",
+    "positions": 1,
+    "icon": "wave",
+    "tally": "NqovoO",
+    "teaser": "Tell the story of the course: social media, partner outreach, photos, and reels from the modules.",
+    "intro": [
+      "The course only works if the right people hear about it, and the best stories happen on site. As comms lead, you make sure both happen: you spread the word before the course, document it while it happens, and share what came out of it afterwards.",
+      "We’d love you on board early, so you can help launch the participant call and really get a feel for the project. You’ll also lend a hand with logistics now and then, like the venue search or travel bookings."
+    ],
+    "facts": [
+      { "label": "Positions", "value": "1 comms lead" },
+      { "label": "Commitment", "value": "From early 2027, on site at both modules" },
+      { "label": "Location", "value": "Remote prep, residential modules in the Nordics" },
+      { "label": "Costs", "value": "Travel, accommodation and meals covered" }
+    ],
+    "responsibilities": [
+      {
+        "title": "Spread the word",
+        "share": null,
+        "items": [
+          "Plan the social media strategy and content for the course",
+          "Help launch and promote the participant call",
+          "Reach out to partner organisations and follow up"
+        ]
+      },
+      {
+        "title": "Tell the story",
+        "share": null,
+        "items": [
+          "Create visuals in Canva or the Adobe tools you love",
+          "Take photos and document the modules live, through stories, reels, and posts",
+          "Keep our web pages up to date (no coding needed)"
+        ]
+      },
+      {
+        "title": "Lend a hand",
+        "share": null,
+        "items": [
+          "Help with logistics tasks like venue search and travel booking",
+          "Share the results with partners and funders after the course"
+        ]
+      }
+    ],
+    "profile": [
+      "Experience with social media strategy and content creation",
+      "An eye for visual design (Canva, Adobe Creative Suite, or similar)",
+      "Comfortable behind a camera",
+      "Not afraid of cold outreach and follow-up emails",
+      "Able to work independently and take ownership",
+      "Fluent in English"
+    ],
+    "bonus": [
+      "Copywriting and storytelling skills",
+      "Video editing",
+      "An understanding of the youth work landscape"
+    ]
+  }
+]
