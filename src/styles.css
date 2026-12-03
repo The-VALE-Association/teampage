@@ -238,7 +238,7 @@
 
 .block { padding: 2.2rem 0; border-top: 2px solid var(--black); }
 .block:first-child { border-top: 0; padding-top: 0; }
-.block > p:not(.eyebrow):not(.note):not(.bonus__t) { font-size: clamp(1.05rem, 1.3vw, 1.2rem); margin: 0 0 1em; }
+.block > p:not(.eyebrow):not(.bonus__t) { font-size: clamp(1.05rem, 1.3vw, 1.2rem); margin: 0 0 1em; }
 .block__h { font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: 1.4rem; }
 .duties { display: grid; gap: 1.6rem; }
 .duty h3 { font-size: 1.5rem; margin-bottom: .6rem; display: flex; align-items: baseline; gap: .6rem; }
@@ -258,10 +258,7 @@
 .checks--bonus li::before { background: var(--orange); }
 .mini-offer li::before { background: var(--orange-light); }
 .bonus__t { margin: 1.6rem 0 .4rem; font-family: var(--font-title); text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; font-weight: 700; }
-.note {
-  margin: 1.8rem 0 0; padding: 1rem 1.2rem; border-left: 4px solid var(--orange);
-  background: var(--paper); font-size: .98rem;
-}
+.block > p.after-list:not(.eyebrow):not(.bonus__t) { margin: 1.6rem 0 0; }
 
 /* ---------- apply ---------- */
 .apply {

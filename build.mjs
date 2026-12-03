@@ -22,11 +22,7 @@ const rolesOf = id => roles.filter(r => r.project === id);
 // ---------- helpers ----------
 const esc = s => String(s ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-// Bold a short "Label:" at the start of a bullet, the way the old calls wrote them
-const item = s => {
-  const m = /^([^:]{3,38}):\s+(.+)$/.exec(s);
-  return m ? `<strong>${esc(m[1])}:</strong> ${esc(m[2])}` : esc(s);
-};
+const item = esc;
 const mail = (subject) => `mailto:${site.contact}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
 const projectPath = p => `/${p.id}/`;
 const rolePath = r => `/${r.project}/${r.id}/`;
@@ -367,16 +363,17 @@ const rolePage = r => {
         </section>
 
         <section class="block reveal">
-          <p class="eyebrow">Are you our missing puzzle piece?</p>
-          <h2 class="block__h">You might be, if you bring…</h2>
+          <p class="eyebrow">Who we’re looking for</p>
+          <h2 class="block__h">Are you our missing puzzle piece?</h2>
+          <p>You might be, if you bring:</p>
           <ul class="checks">${r.profile.map(i => `<li>${item(i)}</li>`).join('')}</ul>
           ${r.bonus?.length ? `<p class="bonus__t">Bonus points for</p><ul class="checks checks--bonus">${r.bonus.map(i => `<li>${item(i)}</li>`).join('')}</ul>` : ''}
-          <p class="note">The right attitude beats skills every day of the week. If you’re excited to stretch yourself and grow into this role, we want to hear from you.</p>
+          <p class="after-list">Don’t tick every box? Apply anyway. The right attitude matters more to us than a perfect CV, and if you’re excited to grow into this role, we want to hear from you.</p>
         </section>
 
         <section class="block reveal">
           <p class="eyebrow">What’s in it for you</p>
-          <ul class="mini-offer">${site.offer.map(o => `<li><strong>${esc(o.title)}.</strong> ${esc(o.text)}</li>`).join('')}</ul>
+          <ul class="mini-offer">${site.offer.map(o => `<li>${esc(o.text)}</li>`).join('')}</ul>
         </section>
 
         <section class="block reveal">
