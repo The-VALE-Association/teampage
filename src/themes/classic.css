@@ -76,7 +76,7 @@ html[data-theme="classic"] .board {
   padding-top: 80px; max-width: 1060px;
 }
 html[data-theme="classic"] .board__label {
-  grid-column: 1; display: block; border: 0; padding: 0; align-self: start; position: sticky; top: 120px;
+  grid-column: 1; display: block; border: 0; padding: 0; align-self: start;
   font-family: var(--font-body); text-transform: none; letter-spacing: 0; color: var(--c-ink);
 }
 html[data-theme="classic"] .board__label > span { display: none; }
