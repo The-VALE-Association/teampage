@@ -28,8 +28,20 @@ npm run dev      # builds into public/ and serves it on http://localhost:8000
 | `build.mjs` | Page templates and the build. Turns `content/` into static HTML in `public/` |
 | `src/base.css` | Brand tokens and base components, copied from the partner page |
 | `src/styles.css` | Team page components |
+| `src/themes/*.css` | Alternative designs (Classic, Bold, Trail), each scoped to `html[data-theme="…"]` on top of the same markup |
 | `src/script.js` | Scroll reveals, deadline countdowns, the Tally embed, click ripples |
-| `assets/` | Self-hosted fonts (no Google Fonts request), the VALE mark, the mountain photo |
+| `assets/` | Self-hosted fonts (no Google Fonts request), the VALE mark, the mountain photo, the contour lines used by the Trail design |
+
+## Designs
+
+Every page has a small switcher in the bottom-right corner to try other looks. They all use the same content and markup; only the stylesheet changes.
+
+- **Current:** the partner-page look (default).
+- **Classic:** the look of the old thevale.eu/join page on Wix: teal header bar, photo with a white card, thin teal headings, outline buttons.
+- **Bold:** the Classic look pushed further: full-bleed photo, heavy type, deep teal blocks.
+- **Trail:** a different direction: a dark trail map, from “you are here” down through every past project.
+
+The choice is kept in the browser. Add `?design=classic` (or `bold`, `trail`, `current`) to a link to open the site in that design. The list of designs is `designs` in `build.mjs`; once one is chosen, drop the others and the switcher there.
 
 ## Common edits
 

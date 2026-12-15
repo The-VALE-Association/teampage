@@ -5,6 +5,16 @@
   root.classList.add('js');
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Design switcher: try the alternative looks. The choice is kept in localStorage; ?design=<id> also sets it.
+  const buttons = document.querySelectorAll('.design-switch [data-design]');
+  const setDesign = id => {
+    if (id === 'current') delete root.dataset.theme; else root.dataset.theme = id;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.design === id)));
+    try { localStorage.setItem('vale-design', id); } catch (e) { /* private mode: the choice lasts for this page only */ }
+  };
+  buttons.forEach(b => b.addEventListener('click', () => setDesign(b.dataset.design)));
+  buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.design === (root.dataset.theme || 'current'))));
+
   // Sticky nav border once the page moves
   const nav = document.querySelector('.nav');
   const onScroll = () => nav && nav.classList.toggle('is-scrolled', window.scrollY > 8);

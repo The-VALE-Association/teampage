@@ -13,7 +13,18 @@ const projects = json('content/projects.json');
 const roles = json('content/roles.json');
 const archive = json('content/archive.json');
 const scene = read('src/partials/scene.svg');
-const css = read('src/base.css') + '\n' + read('src/styles.css');
+// Designs: the current look plus alternatives, picked with the switcher (bottom of every page).
+// Each alternative is a stylesheet scoped to html[data-theme="…"], on top of the same markup.
+const designs = [
+  { id: 'current', label: 'Current' },
+  { id: 'classic', label: 'Classic' },
+  { id: 'bold', label: 'Bold' },
+  { id: 'trail', label: 'Trail' },
+];
+const css = [
+  read('src/base.css'), read('src/styles.css'),
+  ...designs.filter(d => d.id !== 'current').map(d => read(`src/themes/${d.id}.css`)),
+].join('\n');
 
 const projectById = Object.fromEntries(projects.map(p => [p.id, p]));
 const openProjects = projects.filter(p => p.status === 'open');
@@ -89,6 +100,12 @@ const footer = () => `
     </nav>
   </footer>`;
 
+const designSwitch = () => `
+  <div class="design-switch" role="group" aria-label="Try another design">
+    <span class="design-switch__label">Design</span>
+    ${designs.map(d => `<button type="button" data-design="${d.id}" aria-pressed="false">${d.label}</button>`).join('')}
+  </div>`;
+
 const page = ({ path, title, description, body, bodyClass = '' }) => `<!doctype html>
 <html lang="en-GB">
 <head>
@@ -107,6 +124,7 @@ const page = ({ path, title, description, body, bodyClass = '' }) => `<!doctype 
   <link rel="preload" href="/assets/fonts/roboto-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts.css">
   <link rel="stylesheet" href="/styles.css">
+  <script>try{const q=new URLSearchParams(location.search).get('design'),ok=${JSON.stringify(designs.map(d => d.id))};if(ok.includes(q))localStorage.setItem('vale-design',q);const t=localStorage.getItem('vale-design');if(ok.includes(t)&&t!=='current')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="${bodyClass}">
 ${nav()}
@@ -114,6 +132,7 @@ ${nav()}
 ${body}
   </main>
 ${footer()}
+${designSwitch()}
   <script src="/script.js" defer></script>
 </body>
 </html>
@@ -229,7 +248,7 @@ const home = () => page({
     </section>
 
     <section class="board" aria-label="Projects and calls">
-      <p class="board__label"><span>Open now</span></p>
+      <p class="board__label"><span>Open now</span><b class="board__title">Join our project teams</b><i class="board__note">The calls open right now, and the team behind each project</i></p>
       <ol class="board__list" role="list">
         ${openProjects.length ? openProjects.map(openRow).join('') : `
         <li class="prow prow--open prow--empty" id="open">
@@ -240,7 +259,7 @@ const home = () => page({
           </div>
         </li>`}
       </ol>
-      <p class="board__label board__label--past" id="past"><span>Where we’ve been</span></p>
+      <p class="board__label board__label--past" id="past"><span>Where we’ve been</span><b class="board__title">Where we’ve been</b><i class="board__note">Every project so far, and the roles that made it happen</i></p>
       <ol class="pgrid" role="list">
         ${pastProjects.map(pastCard).join('')}
       </ol>
