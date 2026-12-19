@@ -67,7 +67,137 @@
       }
     ],
     "contact": "contact@thevale.eu",
-    "url": null
+    "url": null,
+    "offer": [
+      {
+        "title": "Costs covered",
+        "text": "The project pays for your travel to the prep weekend and the modules, and for your accommodation and meals."
+      },
+      {
+        "title": "Your own area",
+        "text": "You’re responsible for a real part of the course, from the first plans to the last day, with the team behind you."
+      },
+      {
+        "title": "A good team",
+        "text": "You join an international team that has run this course many times before. We work hard, and we laugh a lot."
+      },
+      {
+        "title": "Room to grow",
+        "text": "You get mentoring from experienced trainers, honest feedback along the way, and a reference letter if you need one."
+      }
+    ],
+    "organisers": [
+      {
+        "name": "Louisa Richter",
+        "role": "Project coordinator",
+        "photo": "/assets/team/louisa.jpg"
+      },
+      {
+        "name": "Ronja Hildebrandt",
+        "role": "Project coordinator",
+        "photo": "/assets/team/ronja.jpg"
+      },
+      {
+        "name": "Erik Sundberg",
+        "role": "Project coordinator",
+        "photo": "/assets/team/erik.jpg"
+      }
+    ],
+    "organisersNote": "Our project coordinators are on board already. You’ll plan the course with them, and they’re happy to answer your questions."
+  },
+  {
+    "id": "symposium-2027",
+    "name": "The VALE Symposium 2027",
+    "kind": "Symposium",
+    "year": 2027,
+    "status": "open",
+    "tagline": "Shape our sixth Leadership Symposium, online",
+    "summary": "The VALE Leadership Symposium is our annual event on value-driven leadership among youth. The sixth edition is online, and we’re looking for the people who will shape and run it.",
+    "about": [
+      "The VALE Leadership Symposium is an annual event dedicated to exploring and promoting value-driven leadership among youth. It brings together leaders and changemakers from international and national organisations.",
+      "The 2027 edition, our sixth, will be held online so that people can join from anywhere. What it looks like is largely up to the organisers: past editions have been full of good conversations, interactive workshops, and new connections across borders."
+    ],
+    "facts": [
+      {
+        "label": "When",
+        "value": "Light planning from spring, main work July to December 2027"
+      },
+      {
+        "label": "Where",
+        "value": "Online"
+      },
+      {
+        "label": "Format",
+        "value": "An online Symposium on value-driven leadership"
+      },
+      {
+        "label": "Contact",
+        "value": "Riikka, riikka@thevale.eu"
+      }
+    ],
+    "deadline": "2027-01-15",
+    "deadlineLabel": "15 January 2027",
+    "team": "We’re putting together a small organising team to shape the Symposium from the first ideas to the last session. Whether you’ve organised events before or want to try it for the first time, you’re welcome. You’ll work closely with Riikka from The VALE team.",
+    "timeline": [
+      {
+        "when": "Dec 2026 – Jan 2027",
+        "what": "Team call open",
+        "note": "Apply by 15 January 2027."
+      },
+      {
+        "when": "End of January 2027",
+        "what": "We get back to you",
+        "note": "Everyone who applied hears from us by the end of January."
+      },
+      {
+        "when": "Early spring 2027",
+        "what": "Light planning",
+        "note": "First ideas, goals, and the shape of the Symposium."
+      },
+      {
+        "when": "July – August 2027",
+        "what": "Work picks up",
+        "note": "Programme, speakers, platform, and participant outreach."
+      },
+      {
+        "when": "Autumn 2027",
+        "what": "The Symposium",
+        "note": "Online, on a date the team sets together."
+      },
+      {
+        "when": "Until the end of 2027",
+        "what": "Wrap-up",
+        "note": "Evaluation, and celebrating what we made."
+      }
+    ],
+    "contact": "riikka@thevale.eu",
+    "offer": [
+      {
+        "title": "Meaningful conversations",
+        "text": "Help shape discussions on leadership that inspire and empower young leaders."
+      },
+      {
+        "title": "New skills",
+        "text": "Hands-on experience organising a large international online event, from the first plan to the last session."
+      },
+      {
+        "title": "A wider network",
+        "text": "Work with like-minded people and leaders from across Europe and beyond."
+      },
+      {
+        "title": "Recognition, and fun",
+        "text": "A certificate for your contribution. And this isn’t your typical online event: sparkles and laughter in true VALE spirit are almost guaranteed."
+      }
+    ],
+    "url": null,
+    "organisers": [
+      {
+        "name": "Riikka Pasanen",
+        "role": "The VALE board",
+        "photo": "/assets/team/riikka.jpg"
+      }
+    ],
+    "organisersNote": "Riikka from The VALE board brings the organising team together and supports it all year. Questions about the call? Ask her."
   },
   {
     "id": "forum-2026",

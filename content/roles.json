@@ -204,5 +204,56 @@
       "Video editing",
       "An understanding of the youth work landscape"
     ]
+  },
+  {
+    "id": "organiser",
+    "project": "symposium-2027",
+    "title": "Organising team",
+    "icon": "wave",
+    "tally": "jeMq5R",
+    "teaser": "Shape and run our sixth Leadership Symposium: the goals, the programme, the platform, and the day itself.",
+    "intro": [
+      "Are you passionate about youth empowerment and value-driven leadership, and want to spread its impact to more people? Whether you’re an experienced organiser or eager to try event planning for the first time, this is for you.",
+      "As part of the organising team, you’re involved in every part of making the Symposium a success. The specifics of the programme are largely up to the team, and you’ll work closely with Riikka from The VALE team, who supports you throughout."
+    ],
+    "facts": [
+      {
+        "label": "Commitment",
+        "value": "Light planning from early spring, more from July, until the end of 2027"
+      },
+      {
+        "label": "Location",
+        "value": "Online, from wherever you are"
+      },
+      {
+        "label": "Contact",
+        "value": "riikka@thevale.eu"
+      }
+    ],
+    "responsibilities": [
+      {
+        "title": "What the team does together",
+        "items": [
+          "Set the objectives: the goals and outcomes of the Symposium",
+          "Create the content: develop and curate engaging sessions and materials",
+          "Recruit participants: reach out to and communicate with people who could join",
+          "Choose the platform, and run it for the event",
+          "Manage the logistics so everyone has a smooth experience",
+          "Facilitate: lead and coordinate activities during the Symposium",
+          "Evaluate: gather feedback and look at what worked"
+        ]
+      }
+    ],
+    "profile": [
+      "An understanding of value-driven leadership, and a keen interest in exploring it further",
+      "Enthusiasm for creating a high-quality, impactful event",
+      "A positive attitude to teamwork, and the ability to take responsibility for your own tasks",
+      "Experience with, or a strong curiosity about, organising online events",
+      "A passion for bringing value-driven leadership and youth empowerment to a wider audience"
+    ],
+    "bonus": [
+      "Being an alum of a VALE course or Symposium",
+      "Skills in online facilitation, running larger online events, or graphic design"
+    ]
   }
 ]

@@ -185,3 +185,12 @@ html[data-theme="bold"] .form-frame--soon .btn { color: var(--b-deep); }
   html[data-theme="bold"] .hero__art { max-width: 260px; }
 }
 html[data-theme="bold"] .open { background: none; border-top: 0; }
+
+/* organisers */
+html[data-theme="bold"] .prow--open .face img { border-color: var(--b-deep); }
+html[data-theme="bold"] .prow--open .prow__who > span { color: var(--b-mint); opacity: 1; }
+html[data-theme="bold"] .organisers { background: var(--b-ice); }
+html[data-theme="bold"] .organisers h2 { font-size: clamp(2rem, 4.5vw, 3.4rem); }
+html[data-theme="bold"] .person img { border: 6px solid #fff; }
+html[data-theme="bold"] .person span { color: var(--b-teal); opacity: 1; font-weight: 600; }
+html[data-theme="bold"] .nav__links a[aria-current="page"] { color: var(--b-mint); }

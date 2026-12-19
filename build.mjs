@@ -13,18 +13,11 @@ const projects = json('content/projects.json');
 const roles = json('content/roles.json');
 const archive = json('content/archive.json');
 const scene = read('src/partials/scene.svg');
-// Designs: the current look plus alternatives, picked with the switcher (bottom of every page).
-// Each alternative is a stylesheet scoped to html[data-theme="…"], on top of the same markup.
-const designs = [
-  { id: 'current', label: 'Current' },
-  { id: 'classic', label: 'Classic' },
-  { id: 'bold', label: 'Bold' },
-  { id: 'trail', label: 'Trail' },
-];
-const css = [
-  read('src/base.css'), read('src/styles.css'),
-  ...designs.filter(d => d.id !== 'current').map(d => read(`src/themes/${d.id}.css`)),
-].join('\n');
+// The design is Bold (chosen December 2026): a stylesheet scoped to html[data-theme="bold"],
+// layered on top of the base components.
+const css = [read('src/base.css'), read('src/styles.css'), read('src/themes/bold.css')].join('\n');
+// thevale.eu, where the team page sits in the menu as "Join"
+const MAIN = 'https://www.thevale.eu';
 
 const projectById = Object.fromEntries(projects.map(p => [p.id, p]));
 const openProjects = projects.filter(p => p.status === 'open');
@@ -34,7 +27,9 @@ const rolesOf = id => roles.filter(r => r.project === id);
 const esc = s => String(s ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const item = esc;
-const mail = (subject) => `mailto:${site.contact}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
+const mail = (subject, to = site.contact) => `mailto:${to}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
+const contactOf = p => p?.contact || site.contact;
+const offerOf = p => p?.offer || site.offer;
 const projectPath = p => `/${p.id}/`;
 const rolePath = r => `/${r.project}/${r.id}/`;
 
@@ -68,6 +63,22 @@ const icons = {
 };
 const arrow = '<span aria-hidden="true">→</span>';
 
+// The people organising a project, as round photos
+const faces = (p, { size = 'm' } = {}) => p.organisers?.length ? `<ul class="faces faces--${size}" role="list">
+  ${p.organisers.map(o => `<li class="face"><img src="${o.photo}" alt="" width="96" height="96" loading="lazy"><span class="face__name">${esc(o.name.split(' ')[0])}</span></li>`).join('')}
+</ul>` : '';
+const organisers = p => p.organisers?.length ? `
+    <section class="organisers">
+      <div class="organisers__inner reveal">
+        <p class="eyebrow">Who you’ll work with</p>
+        <h2>${p.organisers.length > 1 ? 'Meet the coordinators' : `Meet ${esc(p.organisers[0].name.split(' ')[0])}`}</h2>
+        ${p.organisersNote ? `<p class="section-head__lede">${esc(p.organisersNote)}</p>` : ''}
+        <ul class="people" role="list">
+          ${p.organisers.map(o => `<li class="person"><img src="${o.photo}" alt="${esc(o.name)}" width="160" height="160"><b>${esc(o.name)}</b><span>${esc(o.role)}</span></li>`).join('\n          ')}
+        </ul>
+      </div>
+    </section>` : '';
+
 // ---------- layout ----------
 const nav = () => `
   <a class="skip" href="#main">Skip to content</a>
@@ -76,12 +87,13 @@ const nav = () => `
       <img src="/assets/vale-mark.png" alt="" width="36" height="38">
       <span>The VALE <em>Team</em></span>
     </a>
-    <nav class="nav__links" aria-label="Main">
-      <a href="/#open">Open roles</a>
-      <a href="/#past">Past projects</a>
-      <a href="https://www.thevale.eu">thevale.eu</a>
+    <nav class="nav__links" aria-label="The VALE">
+      <a href="${MAIN}/">Home</a>
+      <a href="${MAIN}/about">About</a>
+      <a href="${MAIN}/projects">Projects</a>
+      <a href="/" aria-current="page">Join</a>
     </nav>
-    <a class="btn btn--small" href="/#open">Join us</a>
+    <a class="btn btn--small" href="/#open">Open roles</a>
   </header>`;
 
 const footer = () => `
@@ -92,7 +104,9 @@ const footer = () => `
     </div>
     <p>Non-profit registered in Sweden · Org. no. 802542-5888</p>
     <nav aria-label="Elsewhere">
-      <a href="https://www.thevale.eu">thevale.eu</a>
+      <a href="${MAIN}/">thevale.eu</a>
+      <a href="${MAIN}/about">About us</a>
+      <a href="${MAIN}/projects">Our projects</a>
       <a href="https://partners.thevale.eu">Partners</a>
       <a href="https://www.linkedin.com/company/69831953">LinkedIn</a>
       <a href="https://www.instagram.com/thevalecourse/">Instagram</a>
@@ -100,14 +114,8 @@ const footer = () => `
     </nav>
   </footer>`;
 
-const designSwitch = () => `
-  <div class="design-switch" role="group" aria-label="Try another design">
-    <span class="design-switch__label">Design</span>
-    ${designs.map(d => `<button type="button" data-design="${d.id}" aria-pressed="false">${d.label}</button>`).join('')}
-  </div>`;
-
 const page = ({ path, title, description, body, bodyClass = '' }) => `<!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="bold">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -124,7 +132,6 @@ const page = ({ path, title, description, body, bodyClass = '' }) => `<!doctype 
   <link rel="preload" href="/assets/fonts/roboto-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts.css">
   <link rel="stylesheet" href="/styles.css">
-  <script>try{const q=new URLSearchParams(location.search).get('design'),ok=${JSON.stringify(designs.map(d => d.id))};if(ok.includes(q))localStorage.setItem('vale-design',q);const t=localStorage.getItem('vale-design');if(ok.includes(t)&&t!=='current')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="${bodyClass}">
 ${nav()}
@@ -132,7 +139,6 @@ ${nav()}
 ${body}
   </main>
 ${footer()}
-${designSwitch()}
   <script src="/script.js" defer></script>
 </body>
 </html>
@@ -156,14 +162,14 @@ const facts = list => `
           ${list.map(f => `<div class="fact"><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join('\n          ')}
         </dl>`;
 
-const offerGrid = () => `
+const offerGrid = (p) => `
     <section class="offer">
       <div class="section-head reveal">
         <p class="eyebrow">What’s in it for you</p>
         <h2>You give your time. <span class="outline">You get a lot back.</span></h2>
       </div>
       <ul class="offer__grid" role="list">
-        ${site.offer.map((o, i) => `<li class="reveal"><span class="offer__num">0${i + 1}</span><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p></li>`).join('\n        ')}
+        ${offerOf(p).map((o, i) => `<li class="reveal"><span class="offer__num">0${i + 1}</span><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p></li>`).join('\n        ')}
       </ul>
     </section>`;
 
@@ -178,13 +184,13 @@ const faq = () => `
       </div>
     </section>`;
 
-const cta = ({ title = 'Don’t see your role?', text = 'We’re always happy to meet people who want to build something with us. Tell us who you are and what you’d love to do, and we’ll keep you in mind for the next project.', button = 'Write to us', subject = 'I’d like to join The VALE team' } = {}) => `
+const cta = ({ title = 'Don’t see your role?', text = 'We’re always happy to meet people who want to build something with us. Tell us who you are and what you’d love to do, and we’ll keep you in mind for the next project.', button = 'Write to us', subject = 'I’d like to join The VALE team', to = site.contact } = {}) => `
     <section class="talk">
       <div class="talk__inner reveal">
         <h2>${esc(title)}</h2>
         <p>${esc(text)}</p>
-        <a class="btn btn--big" href="${mail(subject)}">${esc(button)}</a>
-        <p class="talk__who"><a href="${mail()}">${esc(site.contact)}</a></p>
+        <a class="btn btn--big" href="${mail(subject, to)}">${esc(button)}</a>
+        <p class="talk__who"><a href="${mail('', to)}">${esc(to)}</a></p>
       </div>
     </section>`;
 
@@ -194,8 +200,8 @@ const pastProjects = projects.filter(p => p.status !== 'open')
   .map((p, i) => ({ p, i })).sort((a, b) => b.p.year - a.p.year || a.i - b.i).map(x => x.p);
 const rolesIn = p => archived.filter(a => a.project === p.id).map(a => a.role);
 
-const openRow = p => `
-        <li class="prow prow--open reveal" id="open">
+const openRow = (p, i) => `
+        <li class="prow prow--open reveal" id="${p.id}">
           <span class="prow__year">${p.year}</span>
           <div class="prow__body">
             <p class="prow__status"><span class="pill" data-deadline="${p.deadline}">Open</span><span>Apply by <strong>${esc(p.deadlineLabel)}</strong></span></p>
@@ -208,7 +214,10 @@ const openRow = p => `
                 <span class="rrow__go">Read the call ${arrow}</span>
               </a></li>`).join('\n              ')}
             </ul>
-            <a class="link-arrow" href="${projectPath(p)}">About the project</a>
+            <div class="prow__foot">
+              <a class="link-arrow" href="${projectPath(p)}">About the project</a>
+              ${p.organisers?.length ? `<div class="prow__who"><span>With</span>${faces(p, { size: 's' })}</div>` : ''}
+            </div>
           </div>
         </li>`;
 
@@ -241,7 +250,7 @@ const home = () => page({
     <section class="intro">
       <div class="intro__copy">
         <p class="eyebrow">Join The VALE team</p>
-        <h1>Build the course that changes <span class="mark">someone</span></h1>
+        <h1>Build the experience that changes <span class="mark">someone</span></h1>
         <p class="lede">Every VALE project is made by a small, international team of volunteers. We recruit a new one for each project.</p>
       </div>
       <div class="intro__art" aria-hidden="true">${scene}</div>
@@ -249,9 +258,9 @@ const home = () => page({
 
     <section class="board" aria-label="Projects and calls">
       <p class="board__label"><span>Open now</span><b class="board__title">Join our project teams</b><i class="board__note">The calls open right now, and the team behind each project</i></p>
-      <ol class="board__list" role="list">
+      <ol class="board__list" role="list" id="open">
         ${openProjects.length ? openProjects.map(openRow).join('') : `
-        <li class="prow prow--open prow--empty" id="open">
+        <li class="prow prow--open prow--empty">
           <span class="prow__year">${new Date().getFullYear()}</span>
           <div class="prow__body">
             <h2>No open calls right now</h2>
@@ -310,6 +319,8 @@ const projectPage = p => page({
       </div>
     </section>
 
+${organisers(p)}
+
     <section class="timeline-sec">
       <div class="section-head reveal">
         <p class="eyebrow">Timeline</p>
@@ -319,9 +330,9 @@ const projectPage = p => page({
         ${p.timeline.map(t => `<li class="reveal"><span class="timeline__when">${esc(t.when)}</span><h3>${esc(t.what)}</h3><p>${esc(t.note)}</p></li>`).join('\n        ')}
       </ol>
     </section>
-${offerGrid()}
+${offerGrid(p)}
 ${faq()}
-${cta({ title: 'Questions first?', text: 'If you’re curious about the project, ask us anything. We’d be delighted to tell you more, by email or on a call.', button: 'Ask us', subject: `Question about ${p.name}` })}`,
+${cta({ title: 'Questions first?', text: 'If you’re curious about the project, ask us anything. We’d be delighted to tell you more, by email or on a call.', button: 'Ask us', subject: `Question about ${p.name}`, to: contactOf(p) })}`,
 });
 
 // ---------- role ----------
@@ -334,7 +345,7 @@ const rolePage = r => {
           <noscript><p>The form needs JavaScript. <a href="https://tally.so/r/${r.tally}">Open the application form</a>.</p></noscript>
         </div>
         <p class="form-alt">Trouble with the form? <a href="https://tally.so/r/${r.tally}?ref=team.thevale.eu" target="_blank" rel="noopener">Open it in a new tab</a>.</p>`
-    : `<div class="form-frame form-frame--soon"><p>The application form opens soon. Until then, send us a short email about yourself and why this role.</p><a class="btn" href="${mail(`Application: ${r.title}, ${p.name}`)}">Apply by email</a></div>`;
+    : `<div class="form-frame form-frame--soon"><p>The application form opens soon. Until then, send us a short email about yourself and why this role.</p><a class="btn" href="${mail(`Application: ${r.title}, ${p.name}`, contactOf(p))}">Apply by email</a></div>`;
   return page({
     path: rolePath(r),
     title: `${r.title} – ${p.name}`,
@@ -362,6 +373,7 @@ const rolePage = r => {
           ${facts([{ label: 'Apply by', value: p.deadlineLabel }, ...r.facts, ...p.facts.filter(f => f.label === 'When')])}
           <a class="btn btn--full" href="#apply">Apply now</a>
           <a class="card__link" href="${projectPath(p)}">About the project</a>
+          ${p.organisers?.length ? `<div class="card__who"><p>You’ll work with</p>${faces(p)}</div>` : ''}
         </div>
       </aside>
 
@@ -392,7 +404,7 @@ const rolePage = r => {
 
         <section class="block reveal">
           <p class="eyebrow">What’s in it for you</p>
-          <ul class="mini-offer">${site.offer.map(o => `<li>${esc(o.text)}</li>`).join('')}</ul>
+          <ul class="mini-offer">${offerOf(p).map(o => `<li>${esc(o.text)}</li>`).join('')}</ul>
         </section>
 
         <section class="block reveal">
@@ -410,7 +422,7 @@ const rolePage = r => {
           <p class="eyebrow">Ready to join?</p>
           <h2>Apply to be our ${esc(r.title.toLowerCase())}</h2>
           <p>If you’ve read this call all the way to here, that’s a great sign you should apply. It takes about 10 minutes: short questions, and we get to know each other properly in a conversation. Apply by <strong>${esc(p.deadlineLabel)}</strong>.</p>
-          <p class="apply__q">Questions? Write to <a href="${mail(`Question: ${r.title}, ${p.name}`)}">${esc(site.contact)}</a>. If you’d rather talk, leave your number and we’ll gladly call you.</p>
+          <p class="apply__q">Questions? Write to <a href="${mail(`Question: ${r.title}, ${p.name}`, contactOf(p))}">${esc(contactOf(p))}</a>. If you’d rather talk, leave your number and we’ll gladly call you.</p>
         </div>
         ${embed}
       </div>

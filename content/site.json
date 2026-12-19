@@ -4,19 +4,19 @@
   "offer": [
     {
       "title": "Costs covered",
-      "text": "The project pays for your travel to the prep weekend and the modules, and for your accommodation and meals."
+      "text": "When a project meets in person, it pays for your travel, accommodation, and meals."
     },
     {
       "title": "Your own area",
-      "text": "You’re responsible for a real part of the course, from the first plans to the last day, with the team behind you."
+      "text": "You’re responsible for a real part of the project, from the first plans to the last day, with the team behind you."
     },
     {
       "title": "A good team",
-      "text": "You join an international team that has run this course many times before. We work hard, and we laugh a lot."
+      "text": "You join an international team that has done this many times before. We work hard, and we laugh a lot."
     },
     {
       "title": "Room to grow",
-      "text": "You get mentoring from experienced trainers, honest feedback along the way, and a reference letter if you need one."
+      "text": "Mentoring from experienced people, honest feedback along the way, and a reference letter if you need one."
     }
   ],
   "faq": [
@@ -26,7 +26,7 @@
     },
     {
       "q": "Is it paid?",
-      "a": "Our team roles are volunteer-based. The project covers your travel, accommodation, and meals for prep meetings and modules. If a role comes with a stipend or honorarium, the call says so."
+      "a": "Our team roles are volunteer-based. For projects that meet in person, the project covers your travel, accommodation, and meals. If a role comes with a stipend or honorarium, the call says so."
     },
     {
       "q": "How much time does it take?",
@@ -34,7 +34,7 @@
     },
     {
       "q": "What happens after I apply?",
-      "a": "We read every application ourselves and invite the people we’d like to meet for a conversation. If it’s a match, you join the team, meet everyone at the prep meeting, and we build the project together."
+      "a": "We read every application ourselves and invite the people we’d like to meet for a conversation. If it’s a match, you join the team and we build the project together."
     },
     {
       "q": "Can I apply for more than one role?",
@@ -42,7 +42,7 @@
     },
     {
       "q": "I have a question before I apply.",
-      "a": "Great. Write to contact@thevale.eu, or ask for a call and we’ll gladly take one."
+      "a": "Great. Each call names who to ask, or write to contact@thevale.eu. If you’d rather talk, ask for a call and we’ll gladly take one."
     }
   ]
 }

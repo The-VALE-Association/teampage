@@ -28,23 +28,19 @@ npm run dev      # builds into public/ and serves it on http://localhost:8000
 | `build.mjs` | Page templates and the build. Turns `content/` into static HTML in `public/` |
 | `src/base.css` | Brand tokens and base components, copied from the partner page |
 | `src/styles.css` | Team page components |
-| `src/themes/*.css` | Alternative designs (Classic, Bold, Trail), each scoped to `html[data-theme="…"]` on top of the same markup |
+| `src/themes/bold.css` | The Bold design, scoped to `html[data-theme="bold"]` |
 | `src/script.js` | Scroll reveals, deadline countdowns, the Tally embed, click ripples |
-| `assets/` | Self-hosted fonts (no Google Fonts request), the VALE mark, the mountain photo, the contour lines used by the Trail design |
+| `assets/` | Self-hosted fonts (no Google Fonts request), the VALE mark, the mountain photo, and organiser photos in `assets/team/` |
 
-## Designs
+## Design
 
-Every page has a small switcher in the bottom-right corner to try other looks. They all use the same content and markup; only the stylesheet changes.
+The site uses the **Bold** design (chosen December 2026): the thevale.eu look pushed further, with a full-bleed photo, heavy type and deep teal blocks. It lives in `src/themes/bold.css`, scoped to `html[data-theme="bold"]` on top of the base components. The earlier alternatives (Current, Classic, Trail) are in the git history.
 
-- **Current:** the partner-page look (default).
-- **Classic:** the look of the old thevale.eu/join page on Wix: teal header bar, photo with a white card, thin teal headings, outline buttons.
-- **Bold:** the Classic look pushed further: full-bleed photo, heavy type, deep teal blocks.
-- **Trail:** a different direction: a dark trail map, from “you are here” down through every past project.
-
-The choice is kept in the browser. Add `?design=classic` (or `bold`, `trail`, `current`) to a link to open the site in that design. The list of designs is `designs` in `build.mjs`; once one is chosen, drop the others and the switcher there.
+The header mirrors the thevale.eu menu (Home, About, Projects, Join), so the team page reads as the "Join" page of the main site.
 
 ## Common edits
 
+- **Organisers:** a project's `organisers` (name, role, photo) show as round photos on the front page, the project page and its role pages. Photos are 480×480 JPEGs in `assets/team/`. `contact` and `offer` on a project override the site-wide contact and perks.
 - **Open a new call:** add the project to `content/projects.json` with `"status": "open"`, a `deadline` (`YYYY-MM-DD`) and a `deadlineLabel`. Then add its roles to `content/roles.json` with the same `project` id. Each role gets its own page at `/<project>/<role>/`.
 - **Application forms:** build the form in Tally, then put its ID (the part after `tally.so/r/`) in the role’s `tally` field. The form is embedded on the role page. Without an ID, the page shows an “apply by email” button instead. Forms get a hidden `ref` field so you can see applications came from this site.
 - **Close a call:** set the project’s `status` to `"running"` (team complete, project still ahead) or `"closed"`, and give it a one-line `blurb`. It drops into the timeline with its role names, its project and role pages disappear, and the front page says there are no open calls if nothing else is open.
