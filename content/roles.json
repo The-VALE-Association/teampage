@@ -255,6 +255,9 @@
     "bonus": [
       "Being an alum of a VALE course or Symposium",
       "Skills in online facilitation, running larger online events, or graphic design"
-    ]
+    ],
+    "form": {
+      "phone": false
+    }
   }
 ]
