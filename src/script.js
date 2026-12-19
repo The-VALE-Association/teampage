@@ -47,6 +47,40 @@
     }
   });
 
+  // Stats: Vercel Web Analytics counts page views by itself (cookieless, free on Hobby).
+  // The click events below (calls opened, Apply buttons, forms started and sent, emails,
+  // links out) are only recorded on Vercel Pro; on Hobby they are dropped, harmlessly.
+  // Form views and submissions are also in each Tally form's Insights.
+  const track = (name, data = {}) => {
+    try { window.va && window.va('event', { name, data: { page: location.pathname, ...data } }); } catch (e) { /* stats are never in the way */ }
+  };
+  const label = el => (el.textContent || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    let url;
+    try { url = new URL(a.href, location.href); } catch (err) { return; }
+    if (href.startsWith('mailto:')) return track('Email click', { to: href.slice(7).split('?')[0] });
+    if (url.host === location.host) {
+      if (href === '#apply' || href.endsWith('#apply')) return track('Apply click', { where: a.closest('.card') ? 'sidebar' : 'top' });
+      if (/^\/[^/]+\/[^/]+\/$/.test(url.pathname)) return track('Call opened', { to: url.pathname, from: a.closest('.prow') ? 'home' : a.closest('.roles') ? 'role cards' : 'other' });
+      if (/^\/[^/]+\/$/.test(url.pathname)) return track('Project opened', { to: url.pathname });
+      if (url.hash === '#open') return track('Open roles click', { where: a.closest('.nav') ? 'header' : 'page' });
+      return;
+    }
+    if (url.host === 'tally.so') return track('Form in new tab', { form: url.pathname.split('/').pop() });
+    track('Link out', { to: url.host + url.pathname, text: label(a) });
+  });
+  // Tally tells the page when a form is started and sent
+  window.addEventListener('message', e => {
+    if (typeof e.data !== 'string' || !e.data.includes('Tally.')) return;
+    let msg; try { msg = JSON.parse(e.data); } catch (err) { return; }
+    const form = msg.payload?.formId || msg.payload?.id;
+    if (msg.event === 'Tally.FormPageView' && msg.payload?.page === 2) track('Form started', { form });
+    if (msg.event === 'Tally.FormSubmitted') track('Application sent', { form });
+  });
+
   // Tally: load the embed script once an application form is on the page
   if (document.querySelector('iframe[data-tally-src]')) {
     const load = () => {

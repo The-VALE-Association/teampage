@@ -292,7 +292,9 @@
   .offer__grid, .why__list--4 { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 960px) {
-  .nav__links { display: none; }
+  /* on phones the thevale.eu menu moves to a slim second row, so there's always a way back */
+  .nav { flex-wrap: wrap; row-gap: 10px; }
+  .nav__links { order: 3; flex-basis: 100%; margin: 0; gap: 1.4rem; font-size: .92rem; }
   .nav .btn { margin-left: auto; }
   .roles { grid-template-columns: 1fr; }
   .hero--role, .hero--archive { grid-template-columns: 1fr; }
