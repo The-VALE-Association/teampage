@@ -190,9 +190,10 @@
 .band .fact dd { font-size: 1.1rem; font-weight: 500; }
 
 /* ---------- prose ---------- */
-.prose-sec { padding: clamp(64px, 9vw, 120px) var(--gutter); }
-.prose { max-width: 760px; margin: 0 auto; font-size: clamp(1.1rem, 1.4vw, 1.3rem); }
-.prose p { margin: 0 0 1.2em; }
+.prose-sec { padding: clamp(64px, 9vw, 120px) 0; }
+/* same left edge as the sections around it; the text itself keeps a readable measure */
+.prose { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); font-size: clamp(1.1rem, 1.4vw, 1.3rem); }
+.prose p { margin: 0 0 1.2em; max-width: 42em; }
 .prose p:not(.eyebrow):first-of-type { font-weight: 400; }
 
 /* ---------- timeline ---------- */

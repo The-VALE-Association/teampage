@@ -173,14 +173,14 @@ const offerGrid = (p) => `
       </ul>
     </section>`;
 
-const faq = () => `
+const faq = (p) => `
     <section class="faq">
       <div class="section-head reveal">
         <p class="eyebrow">Good questions</p>
         <h2>Before you apply</h2>
       </div>
       <div class="faq__list">
-        ${site.faq.map(f => `<details class="reveal"><summary>${esc(f.q)}</summary><p>${esc(f.a).replace(esc(site.contact), `<a href="${mail()}">${esc(site.contact)}</a>`)}</p></details>`).join('\n        ')}
+        ${site.faq.map(f => `<details class="reveal"><summary>${esc(f.q)}</summary><p>${esc(f.a).replace(esc(site.contact), `<a href="${mail('', contactOf(p))}">${esc(contactOf(p))}</a>`)}</p></details>`).join('\n        ')}
       </div>
     </section>`;
 
@@ -331,7 +331,7 @@ ${organisers(p)}
       </ol>
     </section>
 ${offerGrid(p)}
-${faq()}
+${faq(p)}
 ${cta({ title: 'Questions first?', text: 'If you’re curious about the project, ask us anything. We’d be delighted to tell you more, by email or on a call.', button: 'Ask us', subject: `Question about ${p.name}`, to: contactOf(p) })}`,
 });
 
