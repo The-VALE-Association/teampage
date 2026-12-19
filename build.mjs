@@ -161,7 +161,7 @@ const roleCard = (r, { compact = false } = {}) => {
 
 const facts = list => `
         <dl class="facts">
-          ${list.map(f => `<div class="fact"><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join('\n          ')}
+          ${list.map(f => `<div class="fact"><dt>${esc(f.label)}</dt><dd>${f.logo ? `<img class="fact__logo" src="${f.logo}" alt="${esc(f.logoAlt || '')}" width="200" height="47">` : ''}${esc(f.value)}</dd></div>`).join('\n          ')}
         </dl>`;
 
 const offerGrid = (p) => `

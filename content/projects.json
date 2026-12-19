@@ -10,7 +10,7 @@
     "summary": "Two residential modules, a month of real-world practice in between, and a group of young leaders from non-profit and civil society work across the Nordic and Baltic region. Now we’re building the team that makes it happen.",
     "about": [
       "The VALE Course is an advanced leadership course for young volunteer leaders. Since 2018 we have run six editions across countries like Norway, Estonia, France, and Czechia, reaching more than 130 alumni from 29 nationalities.",
-      "For 2027, we’re bringing the course to the Nordics with support from Demos, Nordic Culture Point’s programme for Nordic civil society cooperation, together with partners such as Youth For Understanding and Global Shapers hubs in the region.",
+      "For 2027, we’re bringing the course to the Nordics with funding from the Nordic Council of Ministers’ Demos programme for Nordic civil society cooperation, together with partners such as Youth For Understanding and Global Shapers hubs in the region.",
       "This edition’s theme is re-engaging young people in volunteering after Covid. The course goes deep: self-awareness, values-based decision-making, team dynamics, and how to lead change in complex environments. Participants call it transformative. The team is a big part of why."
     ],
     "facts": [
@@ -32,7 +32,9 @@
       },
       {
         "label": "Funded by",
-        "value": "Nordic Culture Point (Demos)"
+        "value": "Demos programme",
+        "logo": "/assets/funders/nmr-white.png",
+        "logoAlt": "Nordic Council of Ministers"
       }
     ],
     "deadline": "2027-01-06",
@@ -60,7 +62,7 @@
         "note": "We find the group of young leaders."
       },
       {
-        "when": "Late Aug – late Oct 2027",
+        "when": "Aug – Oct 2027",
         "what": "The course",
         "note": "Two residential modules and the experiential phase in between."
       },
