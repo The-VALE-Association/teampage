@@ -344,7 +344,7 @@ section { position: relative; }
 .talk__inner { max-width: 760px; margin: 0 auto; position: relative; }
 .talk h2 { font-size: clamp(3rem, 9vw, 7.5rem); font-weight: 900; margin-bottom: 1.4rem; }
 .talk p { font-size: clamp(1.05rem, 1.4vw, 1.25rem); margin: 0 auto 2.4rem; max-width: 34em; }
-.talk .talk__who { margin: 1.8rem 0 0; font-size: .92rem; opacity: .9; }
+.talk .talk__who { margin: 1.8rem auto 0; font-size: .92rem; opacity: .9; }
 .talk .talk__who a { text-decoration-color: var(--orange); }
 
 /* ---------- footer ---------- */

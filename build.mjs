@@ -186,8 +186,8 @@ const faq = (p) => `
       </div>
     </section>`;
 
-const cta = ({ title = 'Don’t see your role?', text = 'We’re always happy to meet people who want to build something with us. Tell us who you are and what you’d love to do, and we’ll keep you in mind for the next project.', button = 'Write to us', subject = 'I’d like to join The VALE team', to = site.contact } = {}) => `
-    <section class="talk">
+const cta = ({ title = 'Don’t see your role?', text = 'We’re always happy to meet people who want to build something with us. Tell us who you are and what you’d love to do, and we’ll keep you in mind for the next project.', button = 'Write to us', subject = 'I’d like to join The VALE team', to = site.contact, id = '' } = {}) => `
+    <section class="talk"${id ? ` id="${id}"` : ''}>
       <div class="talk__inner reveal">
         <h2>${esc(title)}</h2>
         <p>${esc(text)}</p>
@@ -270,11 +270,13 @@ const home = () => page({
           </div>
         </li>`}
       </ol>
+      <p class="board__more reveal">Can’t find the role you’re looking for? <a href="#more">There are other ways to help&nbsp;→</a></p>
       <p class="board__label board__label--past" id="past"><span>Where we’ve been</span><b class="board__title">Where we’ve been</b><i class="board__note">Every project so far, and the roles that made it happen</i></p>
       <ol class="pgrid" role="list">
         ${pastProjects.map(pastCard).join('')}
       </ol>
     </section>
+${cta({ id: 'more', title: 'Can’t find the role you’re looking for?', text: 'There’s more to The VALE than our projects, and lots of ways to help. Write to Trine and tell us who you are and what you’d love to do. We’d be glad to explore the possibilities with you.', button: 'Write to Trine', subject: 'I’d like to help The VALE', to: 'trine@thevale.eu' })}
 `,
 });
 

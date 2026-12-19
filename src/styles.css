@@ -467,3 +467,7 @@ a.pcard__in .pcard__kind::after { content: " ↗"; letter-spacing: 0; }
 /* footer links wrap on narrow phones instead of running off the edge */
 .footer nav { flex-wrap: wrap; row-gap: .6rem; }
 .footer__brand > span { min-width: 0; }
+
+/* home: a hand out to people who want to help outside the open calls */
+.board__more { margin: 1.6rem 0 0; font-size: 1.05rem; font-weight: 600; }
+.board__more a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
